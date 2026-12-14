@@ -24,12 +24,12 @@
    "niveis": 2,
    "toques": 2,
    "reverteu": 1,
-   "rompeu": 0,
-   "indefinido": 1,
+   "rompeu": 1,
+   "indefinido": 0,
    "taxa_reversao_pct": 50.0,
-   "mfe_mediano": 0.46,
-   "mae_mediano": 0.12,
-   "exp_padrao_r": 0.6,
+   "mfe_mediano": 0.74,
+   "mae_mediano": 0.33,
+   "exp_padrao_r": 0.5,
    "grelha": [
     {
      "stop": 0.1,
@@ -55,129 +55,129 @@
     {
      "stop": 0.1,
      "alvo": 0.5,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.1,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.2,
+     "exp_r": 2.0
     },
     {
      "stop": 0.1,
      "alvo": 0.75,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.1,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.325,
+     "exp_r": 3.25
     },
     {
      "stop": 0.15,
      "alvo": 0.15,
      "wr_pct": 50.0,
-     "exp_sigma": 0.015,
-     "exp_r": 0.1
+     "exp_sigma": 0.0,
+     "exp_r": 0.0
     },
     {
      "stop": 0.15,
      "alvo": 0.25,
      "wr_pct": 50.0,
-     "exp_sigma": 0.065,
-     "exp_r": 0.43
-    },
-    {
-     "stop": 0.15,
-     "alvo": 0.3,
-     "wr_pct": 50.0,
-     "exp_sigma": 0.09,
-     "exp_r": 0.6
-    },
-    {
-     "stop": 0.15,
-     "alvo": 0.5,
-     "wr_pct": 50.0,
-     "exp_sigma": 0.19,
-     "exp_r": 1.27
-    },
-    {
-     "stop": 0.15,
-     "alvo": 0.75,
-     "wr_pct": 50.0,
-     "exp_sigma": 0.315,
-     "exp_r": 2.1
-    },
-    {
-     "stop": 0.2,
-     "alvo": 0.15,
-     "wr_pct": 50.0,
-     "exp_sigma": 0.015,
-     "exp_r": 0.07
-    },
-    {
-     "stop": 0.2,
-     "alvo": 0.25,
-     "wr_pct": 50.0,
-     "exp_sigma": 0.065,
+     "exp_sigma": 0.05,
      "exp_r": 0.33
     },
     {
+     "stop": 0.15,
+     "alvo": 0.3,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.075,
+     "exp_r": 0.5
+    },
+    {
+     "stop": 0.15,
+     "alvo": 0.5,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.175,
+     "exp_r": 1.17
+    },
+    {
+     "stop": 0.15,
+     "alvo": 0.75,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.3,
+     "exp_r": 2.0
+    },
+    {
+     "stop": 0.2,
+     "alvo": 0.15,
+     "wr_pct": 50.0,
+     "exp_sigma": -0.025,
+     "exp_r": -0.13
+    },
+    {
+     "stop": 0.2,
+     "alvo": 0.25,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.025,
+     "exp_r": 0.12
+    },
+    {
      "stop": 0.2,
      "alvo": 0.3,
      "wr_pct": 50.0,
-     "exp_sigma": 0.09,
-     "exp_r": 0.45
+     "exp_sigma": 0.05,
+     "exp_r": 0.25
     },
     {
      "stop": 0.2,
      "alvo": 0.5,
      "wr_pct": 50.0,
-     "exp_sigma": 0.19,
-     "exp_r": 0.95
+     "exp_sigma": 0.15,
+     "exp_r": 0.75
     },
     {
      "stop": 0.2,
      "alvo": 0.75,
      "wr_pct": 50.0,
-     "exp_sigma": 0.315,
-     "exp_r": 1.57
+     "exp_sigma": 0.275,
+     "exp_r": 1.38
     },
     {
      "stop": 0.3,
      "alvo": 0.15,
      "wr_pct": 50.0,
-     "exp_sigma": 0.015,
-     "exp_r": 0.05
+     "exp_sigma": -0.075,
+     "exp_r": -0.25
     },
     {
      "stop": 0.3,
      "alvo": 0.25,
      "wr_pct": 50.0,
-     "exp_sigma": 0.065,
-     "exp_r": 0.22
+     "exp_sigma": -0.025,
+     "exp_r": -0.08
     },
     {
      "stop": 0.3,
      "alvo": 0.3,
      "wr_pct": 50.0,
-     "exp_sigma": 0.09,
-     "exp_r": 0.3
+     "exp_sigma": 0.0,
+     "exp_r": 0.0
     },
     {
      "stop": 0.3,
      "alvo": 0.5,
      "wr_pct": 50.0,
-     "exp_sigma": 0.19,
-     "exp_r": 0.63
+     "exp_sigma": 0.1,
+     "exp_r": 0.33
     },
     {
      "stop": 0.3,
      "alvo": 0.75,
      "wr_pct": 50.0,
-     "exp_sigma": 0.315,
-     "exp_r": 1.05
+     "exp_sigma": 0.225,
+     "exp_r": 0.75
     }
    ],
    "melhor": {
-    "stop": 0.15,
+    "stop": 0.1,
     "alvo": 0.75,
     "wr_pct": 50.0,
-    "exp_sigma": 0.315,
-    "exp_r": 2.1
+    "exp_sigma": 0.325,
+    "exp_r": 3.25
    }
   },
   "Gamma flip": {
@@ -195,18 +195,18 @@
     "niveis": 6,
     "toques": 2,
     "reverteu": 1,
-    "rompeu": 0,
-    "indefinido": 1,
+    "rompeu": 1,
+    "indefinido": 0,
     "taxa_reversao_pct": 50.0,
-    "mfe_mediano": 0.46,
-    "mae_mediano": 0.12,
-    "exp_padrao_r": 0.6,
+    "mfe_mediano": 0.74,
+    "mae_mediano": 0.33,
+    "exp_padrao_r": 0.5,
     "melhor": {
-     "stop": 0.15,
+     "stop": 0.1,
      "alvo": 0.75,
      "wr_pct": 50.0,
-     "exp_sigma": 0.315,
-     "exp_r": 2.1
+     "exp_sigma": 0.325,
+     "exp_r": 3.25
     }
    }
   },
@@ -218,71 +218,53 @@
     "rompeu": 0,
     "indefinido": 0,
     "taxa_reversao_pct": 100.0,
-    "mfe_mediano": 0.92,
-    "mae_mediano": 0.11,
+    "mfe_mediano": 1.45,
+    "mae_mediano": 0.02,
     "exp_padrao_r": 2.0,
     "melhor": {
-     "stop": 0.15,
+     "stop": 0.1,
      "alvo": 0.75,
      "wr_pct": 100.0,
      "exp_sigma": 0.75,
-     "exp_r": 5.0
+     "exp_r": 7.5
     }
    },
-   "14:00–16:00": {
+   "10:30–12:00": {
     "niveis": 1,
     "toques": 1,
     "reverteu": 0,
-    "rompeu": 0,
-    "indefinido": 1,
+    "rompeu": 1,
+    "indefinido": 0,
     "taxa_reversao_pct": 0.0,
-    "mfe_mediano": 0.0,
-    "mae_mediano": 0.12,
-    "exp_padrao_r": -0.8,
+    "mfe_mediano": 0.04,
+    "mae_mediano": 0.65,
+    "exp_padrao_r": -1.0,
     "melhor": {
-     "stop": 0.3,
+     "stop": 0.1,
      "alvo": 0.15,
      "wr_pct": 0.0,
-     "exp_sigma": -0.12,
-     "exp_r": -0.4
+     "exp_sigma": -0.1,
+     "exp_r": -1.0
     }
    }
   },
   "Range do dia no toque": {
    "0,5–1σ": {
-    "niveis": 1,
-    "toques": 1,
+    "niveis": 2,
+    "toques": 2,
     "reverteu": 1,
-    "rompeu": 0,
+    "rompeu": 1,
     "indefinido": 0,
-    "taxa_reversao_pct": 100.0,
-    "mfe_mediano": 0.92,
-    "mae_mediano": 0.11,
-    "exp_padrao_r": 2.0,
+    "taxa_reversao_pct": 50.0,
+    "mfe_mediano": 0.74,
+    "mae_mediano": 0.33,
+    "exp_padrao_r": 0.5,
     "melhor": {
-     "stop": 0.15,
+     "stop": 0.1,
      "alvo": 0.75,
-     "wr_pct": 100.0,
-     "exp_sigma": 0.75,
-     "exp_r": 5.0
-    }
-   },
-   ">1σ": {
-    "niveis": 1,
-    "toques": 1,
-    "reverteu": 0,
-    "rompeu": 0,
-    "indefinido": 1,
-    "taxa_reversao_pct": 0.0,
-    "mfe_mediano": 0.0,
-    "mae_mediano": 0.12,
-    "exp_padrao_r": -0.8,
-    "melhor": {
-     "stop": 0.3,
-     "alvo": 0.15,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.12,
-     "exp_r": -0.4
+     "wr_pct": 50.0,
+     "exp_sigma": 0.325,
+     "exp_r": 3.25
     }
    }
   },
@@ -291,18 +273,18 @@
     "niveis": 6,
     "toques": 2,
     "reverteu": 1,
-    "rompeu": 0,
-    "indefinido": 1,
+    "rompeu": 1,
+    "indefinido": 0,
     "taxa_reversao_pct": 50.0,
-    "mfe_mediano": 0.46,
-    "mae_mediano": 0.12,
-    "exp_padrao_r": 0.6,
+    "mfe_mediano": 0.74,
+    "mae_mediano": 0.33,
+    "exp_padrao_r": 0.5,
     "melhor": {
-     "stop": 0.15,
+     "stop": 0.1,
      "alvo": 0.75,
      "wr_pct": 50.0,
-     "exp_sigma": 0.315,
-     "exp_r": 2.1
+     "exp_sigma": 0.325,
+     "exp_r": 3.25
     }
    }
   },
@@ -311,18 +293,18 @@
     "niveis": 1,
     "toques": 1,
     "reverteu": 0,
-    "rompeu": 0,
-    "indefinido": 1,
+    "rompeu": 1,
+    "indefinido": 0,
     "taxa_reversao_pct": 0.0,
-    "mfe_mediano": 0.0,
-    "mae_mediano": 0.12,
-    "exp_padrao_r": -0.8,
+    "mfe_mediano": 0.04,
+    "mae_mediano": 0.65,
+    "exp_padrao_r": -1.0,
     "melhor": {
-     "stop": 0.3,
+     "stop": 0.1,
      "alvo": 0.15,
      "wr_pct": 0.0,
-     "exp_sigma": -0.12,
-     "exp_r": -0.4
+     "exp_sigma": -0.1,
+     "exp_r": -1.0
     }
    },
    "Só próximo": {
@@ -332,15 +314,15 @@
     "rompeu": 0,
     "indefinido": 0,
     "taxa_reversao_pct": 100.0,
-    "mfe_mediano": 0.92,
-    "mae_mediano": 0.11,
+    "mfe_mediano": 1.45,
+    "mae_mediano": 0.02,
     "exp_padrao_r": 2.0,
     "melhor": {
-     "stop": 0.15,
+     "stop": 0.1,
      "alvo": 0.75,
      "wr_pct": 100.0,
      "exp_sigma": 0.75,
-     "exp_r": 5.0
+     "exp_r": 7.5
     }
    }
   },
@@ -349,18 +331,18 @@
     "niveis": 6,
     "toques": 2,
     "reverteu": 1,
-    "rompeu": 0,
-    "indefinido": 1,
+    "rompeu": 1,
+    "indefinido": 0,
     "taxa_reversao_pct": 50.0,
-    "mfe_mediano": 0.46,
-    "mae_mediano": 0.12,
-    "exp_padrao_r": 0.6,
+    "mfe_mediano": 0.74,
+    "mae_mediano": 0.33,
+    "exp_padrao_r": 0.5,
     "melhor": {
-     "stop": 0.15,
+     "stop": 0.1,
      "alvo": 0.75,
      "wr_pct": 50.0,
-     "exp_sigma": 0.315,
-     "exp_r": 2.1
+     "exp_sigma": 0.325,
+     "exp_r": 3.25
     }
    }
   }
