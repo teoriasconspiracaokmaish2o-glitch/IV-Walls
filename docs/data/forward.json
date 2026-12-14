@@ -218,7 +218,7 @@
     "rompeu": 0,
     "indefinido": 0,
     "taxa_reversao_pct": 100.0,
-    "mfe_mediano": 1.45,
+    "mfe_mediano": 1.44,
     "mae_mediano": 0.02,
     "exp_padrao_r": 2.0,
     "melhor": {
@@ -314,7 +314,7 @@
     "rompeu": 0,
     "indefinido": 0,
     "taxa_reversao_pct": 100.0,
-    "mfe_mediano": 1.45,
+    "mfe_mediano": 1.44,
     "mae_mediano": 0.02,
     "exp_padrao_r": 2.0,
     "melhor": {

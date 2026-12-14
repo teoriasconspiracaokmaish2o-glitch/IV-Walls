@@ -491,16 +491,16 @@
   "parcial": false,
   "excluir": false,
   "contrato": "NQH27.CME",
-  "atualizado_em": "2026-12-14T18:24-05:00",
-  "abertura_rth": 26642.25,
+  "atualizado_em": "2026-12-14T18:36-05:00",
+  "abertura_rth": 26642.0,
   "hod": 26999.5,
   "lod": 26236.75,
-  "fecho_rth": 26238.5,
+  "fecho_rth": 26237.25,
   "hora_hod": "09:45",
   "hora_lod": "15:55",
   "range_pts": 762.8,
   "range_em_sigma": 1.47,
-  "gap_sigma": 0.08,
+  "gap_sigma": 0.09,
   "bucket_gap": "gap <0,25σ",
   "dia_evento": false,
   "toque_proximo_pts": 26.0,
@@ -520,7 +520,7 @@
    {
     "id": "up_1.0",
     "nome": "+1σ",
-    "preco": 27118.8,
+    "preco": 27115.5,
     "tipo": "banda",
     "lado": "cima",
     "toque": null,
@@ -529,7 +529,7 @@
    {
     "id": "dn_1.0",
     "nome": "-1σ",
-    "preco": 26079.2,
+    "preco": 26076.0,
     "tipo": "banda",
     "lado": "baixo",
     "toque": null,
@@ -538,7 +538,7 @@
    {
     "id": "up_1.5",
     "nome": "+1,5σ",
-    "preco": 27378.6,
+    "preco": 27375.3,
     "tipo": "banda",
     "lado": "cima",
     "toque": null,
@@ -547,7 +547,7 @@
    {
     "id": "dn_1.5",
     "nome": "-1,5σ",
-    "preco": 25819.4,
+    "preco": 25816.2,
     "tipo": "banda",
     "lado": "baixo",
     "toque": null,
@@ -556,20 +556,20 @@
    {
     "id": "call_wall",
     "nome": "Call wall",
-    "preco": 26990.6,
+    "preco": 26987.3,
     "tipo": "wall",
     "lado": "cima",
     "toque": "09:40",
     "resultado": "reverteu",
     "toques_distintos": 1,
     "exato": false,
-    "mfe": 1.45,
-    "mae": 0.017,
+    "mfe": 1.444,
+    "mae": 0.023,
     "mfe_antes_stop": {
-     "0.1": 1.45,
-     "0.15": 1.45,
-     "0.2": 1.45,
-     "0.3": 1.45
+     "0.1": 1.444,
+     "0.15": 1.444,
+     "0.2": 1.444,
+     "0.3": 1.444
     },
     "stop_atingido": {
      "0.1": false,
@@ -577,7 +577,7 @@
      "0.2": false,
      "0.3": false
     },
-    "fecho_fav": 1.447,
+    "fecho_fav": 1.443,
     "range_no_toque_sigma": 0.68,
     "bucket_hora": "09:30–10:30",
     "bucket_range": "0,5–1σ"
@@ -585,20 +585,20 @@
    {
     "id": "put_wall",
     "nome": "Put wall",
-    "preco": 26575.3,
+    "preco": 26572.1,
     "tipo": "wall",
     "lado": "baixo",
     "toque": "11:45",
     "resultado": "rompeu",
     "toques_distintos": 1,
     "exato": true,
-    "mfe": 0.036,
-    "mae": 0.651,
+    "mfe": 0.042,
+    "mae": 0.645,
     "mfe_antes_stop": {
      "0.1": 0.0,
-     "0.15": 0.036,
-     "0.2": 0.036,
-     "0.3": 0.036
+     "0.15": 0.042,
+     "0.2": 0.042,
+     "0.3": 0.042
     },
     "stop_atingido": {
      "0.1": true,
@@ -606,7 +606,7 @@
      "0.2": true,
      "0.3": true
     },
-    "fecho_fav": -0.648,
+    "fecho_fav": -0.644,
     "range_no_toque_sigma": 0.88,
     "bucket_hora": "10:30–12:00",
     "bucket_range": "0,5–1σ"
@@ -614,7 +614,7 @@
    {
     "id": "flip",
     "nome": "Gamma flip",
-    "preco": 27363.0,
+    "preco": 27359.7,
     "tipo": "flip",
     "lado": "cima",
     "toque": null,
