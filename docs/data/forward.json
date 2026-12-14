@@ -1,5 +1,6 @@
 {
  "dias": 1,
+ "dias_excluidos": [],
  "contencao": {
   "1": {
    "range_dentro_pct": 100.0,
