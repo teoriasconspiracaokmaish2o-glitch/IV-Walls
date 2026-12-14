@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IV Walls · NQ</title>
+<style>
+:root{
+  --bg:#0a0a0f;--panel:#12121a;--panel2:#191924;--line:#262636;--text:#e9e9f2;--muted:#9a9ab0;--faint:#5c5c72;
+  --accent:#8b7bff;--accent2:#5b8cff;--call:#5B8CFF;--put:#D45FA8;--good:#3ecf8e;--bad:#ff5d6c;--warn:#f2b84b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;display:flex;min-height:100vh}
+nav{width:210px;flex:none;background:var(--panel);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh}
+nav h1{font-size:16px;margin:0 0 4px 8px;letter-spacing:.3px}
+nav h1 span{color:var(--accent)}
+nav .sub{color:var(--faint);font-size:12px;margin:0 0 22px 8px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:9px 10px;border-radius:8px;font:inherit;cursor:pointer;margin-bottom:2px}
+nav button:hover{background:var(--panel2);color:var(--text)}
+nav button.on{background:linear-gradient(90deg,rgba(139,123,255,.18),rgba(91,140,255,.06));color:var(--text);box-shadow:inset 2px 0 0 var(--accent)}
+main{flex:1;padding:26px 32px 60px;max-width:1200px;min-width:0}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:14px;margin:26px 0 10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.note{color:var(--muted);font-size:13px;margin:0 0 18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .k{color:var(--muted);font-size:12px}
+.card .v{font-size:22px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.card .s{color:var(--faint);font-size:12px}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:12px;background:var(--panel2)}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid var(--line);color:var(--muted)}
+.tag.banda{color:#b9b0ff;border-color:#3d3670}
+.tag.wall{color:#9fc0ff;border-color:#2c3f6e}
+.tag.flip{color:var(--warn);border-color:#5a4520}
+.tag.zona{color:#fff;background:linear-gradient(90deg,#6c5ce7,#3f6fe0);border-color:transparent}
+.res-reverteu{color:var(--good)} .res-rompeu{color:var(--bad)} .res-indefinido{color:var(--warn)} .res-sem{color:var(--faint)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr} nav{width:64px;padding:14px 6px} nav h1,nav .sub{display:none} nav button{font-size:11px;padding:8px 4px;text-align:center} main{padding:18px}}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:12px;margin:2px 4px 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:#1f1f2c;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--text);display:none;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:28px;color:var(--muted);text-align:center}
+.warnbox{background:rgba(242,184,75,.08);border:1px solid rgba(242,184,75,.3);color:#f4d58f;border-radius:10px;padding:10px 14px;font-size:13px;margin:12px 0}
+p.body{color:#cfcfe0;max-width:760px}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<nav>
+  <h1>IV <span>Walls</span></h1>
+  <div class="sub">Nasdaq futuros · NQ</div>
+  <button data-tab="hoje" class="on">Níveis do dia</button>
+  <button data-tab="forward">Forward test</button>
+  <button data-tab="backtest">Backtest</button>
+  <button data-tab="como">Como funciona</button>
+</nav>
+<main>
+  <section id="hoje"></section>
+  <section id="forward" hidden></section>
+  <section id="backtest" hidden></section>
+  <section id="como" hidden></section>
+</main>
+<div id="tip"></div>
+
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const fmt = (x, d=1) => x==null || isNaN(x) ? "—" : Number(x).toLocaleString("pt-PT",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = x => x==null ? "—" : fmt(x,1)+"%";
+const bust = () => "?t=" + Date.now();
+async function getJSON(p){ try{ const r = await fetch(p + bust()); return r.ok ? r.json() : null; }catch(e){ return null; } }
+const tip = $("#tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.display="block"; const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8); tip.style.left=x+"px"; tip.style.top=(e.clientY+14)+"px"; }
+function hideTip(){ tip.style.display="none"; }
+const resClass = r => r==="reverteu"?"res-reverteu":r==="rompeu"?"res-rompeu":r==="indefinido"?"res-indefinido":"res-sem";
+const tipoNome = {banda:"Banda IV", wall:"Wall GEX", flip:"Gamma flip", zona:"Confluência"};
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x===b));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== b.dataset.tab);
+});
+
+/* ---------------- Níveis do dia ---------------- */
+let INDEX = [];
+async function renderHoje(dateStr){
+  const el = $("#hoje");
+  if(!INDEX.length){ el.innerHTML = `<h2>Níveis do dia</h2><div class="empty">Ainda não há dias calculados. Corre o workflow <code>levels</code> no GitHub (separador Actions).</div>`; return; }
+  dateStr = dateStr || INDEX[INDEX.length-1];
+  const d = await getJSON(`data/days/${dateStr}.json`);
+  if(!d){ el.innerHTML = `<div class="empty">Não consegui ler ${dateStr}.</div>`; return; }
+  const r = d.resultado, g = d.gex;
+  const opts = INDEX.slice().reverse().map(x => `<option ${x===dateStr?"selected":""}>${x}</option>`).join("");
+  const byId = {}; (r?.niveis||[]).forEach(n => byId[n.id]=n);
+  const niveis = d.niveis.slice().sort((a,b)=>b.preco-a.preco);
+  el.innerHTML = `
+    <div class="row" style="justify-content:space-between">
+      <div><h2>Níveis de ${dateStr}</h2>
+      <p class="note">Âncora: fecho de ${d.data_fecho_anterior} (${fmt(d.nq_fecho_anterior,2)}). Calculado às ${d.gerado_em.slice(11,16)} ET.</p></div>
+      <select id="dsel">${opts}</select>
+    </div>
+    ${r && r.parcial ? `<div class="warnbox">Sessão ainda a decorrer: resultados parciais (actualizado às ${r.atualizado_em.slice(11,16)} ET).</div>`:""}
+    <div class="cards">
+      <div class="card"><div class="k">σ diário (IV · VXN ${fmt(d.iv*100,1)}%)</div><div class="v">±${fmt(d.sigma_pts)}</div><div class="s">pontos de NQ</div></div>
+      <div class="card"><div class="k">σ histórica (HV20 ${fmt(d.hv20*100,1)}%)</div><div class="v">±${fmt(d.sigma_hv_pts)}</div><div class="s">IV/HV = ${fmt(d.sigma_pts/d.sigma_hv_pts,2)}</div></div>
+      <div class="card"><div class="k">σ pelo straddle ATM</div><div class="v">${d.straddle?("±"+fmt(d.straddle.sigma_pts)):"—"}</div><div class="s">${d.straddle?("QQQ venc. "+d.straddle.vencimento):"sem dados"}</div></div>
+      <div class="card"><div class="k">Regime de gamma</div><div class="v" style="color:${g.regime==="positivo"?"#9fc0ff":"var(--warn)"}">${g.regime==="positivo"?"Positivo":"Negativo"}</div><div class="s">${g.regime==="positivo"?"tende a mean reversion":"tende a expansão/tendência"}</div></div>
+      ${r?`<div class="card"><div class="k">Range RTH</div><div class="v">${fmt(r.range_pts,0)}</div><div class="s">${fmt(r.range_em_sigma,2)}σ · HOD ${fmt(r.hod,0)} · LOD ${fmt(r.lod,0)}</div></div>`:""}
+    </div>
+    <div class="grid2">
+      <div><h3>Escada de níveis</h3><div class="chart" id="ladder"></div></div>
+      <div><h3>Perfil de GEX (QQQ → NQ)</h3><div class="legend"><span><i style="background:var(--call)"></i>Calls (gamma +)</span><span><i style="background:var(--put)"></i>Puts (gamma −)</span></div><div class="chart" id="gexc"></div></div>
+    </div>
+    <h3>Tabela</h3>
+    <table><thead><tr><th>Nível</th><th>Tipo</th><th class="n">Preço</th><th class="n">vs fecho</th>${r?"<th>Toque (ET)</th><th>Resultado</th>":""}</tr></thead><tbody>
+    ${niveis.map(n=>{const x=byId[n.id]; return `<tr><td>${n.nome}</td><td><span class="tag ${n.tipo}">${tipoNome[n.tipo]}</span></td><td class="n">${fmt(n.preco)}</td><td class="n">${n.preco>=d.nq_fecho_anterior?"+":""}${fmt(n.preco-d.nq_fecho_anterior)}</td>${r?`<td>${x?.toque||"—"}</td><td class="${resClass(x?.resultado)}">${x?.resultado||"—"}</td>`:""}</tr>`}).join("")}
+    </tbody></table>
+    <p class="note" style="margin-top:10px">Tolerância de confluência: ${fmt(d.tolerancia_pts)} pts. ${r?`Fade simulado: alvo ${fmt(r.alvo_pts)} pts, stop ${fmt(r.stop_pts)} pts.`:""} Rácio NQ/QQQ ${fmt(g.racio_nq_qqq,3)} · ${g.vencimentos} vencimentos no GEX.</p>`;
+  $("#dsel").onchange = e => renderHoje(e.target.value);
+  drawLadder($("#ladder"), d, niveis);
+  drawGex($("#gexc"), d);
+}
+
+function drawLadder(el, d, niveis){
+  const r = d.resultado;
+  const prices = niveis.map(n=>n.preco).concat([d.nq_fecho_anterior]).concat(r?[r.hod,r.lod]:[]);
+  let lo = Math.min(...prices), hi = Math.max(...prices); const pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
+  const W=520,H=420,L=8,R=170,T=10,B=10;
+  const y = p => T + (hi-p)/(hi-lo)*(H-T-B);
+  const col = {banda:"#8b7bff", wall:"#5B8CFF", flip:"#f2b84b", zona:"#ffffff"};
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  // faixa ±1σ
+  const b1 = d.bandas.find(b=>b.k===1);
+  if(b1) s += `<rect x="${L}" y="${y(b1.cima)}" width="${W-L-R}" height="${y(b1.baixo)-y(b1.cima)}" fill="rgba(139,123,255,.07)"/>`;
+  if(r) s += `<rect x="${L+40}" y="${y(r.hod)}" width="14" height="${Math.max(2,y(r.lod)-y(r.hod))}" rx="4" fill="#3a3a52"/>
+               <text x="${L+60}" y="${y(r.hod)+4}" fill="#9a9ab0" font-size="11">HOD ${fmt(r.hod,0)}</text>
+               <text x="${L+60}" y="${y(r.lod)+4}" fill="#9a9ab0" font-size="11">LOD ${fmt(r.lod,0)}</text>`;
+  s += `<line x1="${L}" x2="${W-R}" y1="${y(d.nq_fecho_anterior)}" y2="${y(d.nq_fecho_anterior)}" stroke="#5c5c72" stroke-dasharray="3 4"/>
+        <text x="${W-R+6}" y="${y(d.nq_fecho_anterior)+4}" fill="#5c5c72" font-size="11">Fecho ant. ${fmt(d.nq_fecho_anterior,0)}</text>`;
+  // labels sem colisões
+  const placed = [];
+  niveis.forEach(n=>{
+    const yy = y(n.preco); let ly = yy+4;
+    while(placed.some(p=>Math.abs(p-ly)<13)) ly += 13;
+    placed.push(ly);
+    s += `<g class="lv" data-t="${n.nome}|${fmt(n.preco)}|${tipoNome[n.tipo]}">
+      <line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${col[n.tipo]}" stroke-width="${n.tipo==="zona"?3:2}" ${n.tipo==="flip"?'stroke-dasharray="6 4"':""} opacity="${n.tipo==="zona"?1:.85}"/>
+      <rect x="${L}" y="${yy-7}" width="${W-L}" height="14" fill="transparent"/>
+      <text x="${W-R+6}" y="${ly}" fill="#e9e9f2" font-size="11">${n.nome} · ${fmt(n.preco,0)}</text></g>`;
+  });
+  s += `</svg>`;
+  el.innerHTML = s;
+  el.querySelectorAll(".lv").forEach(g=>{ const [a,b,c]=g.dataset.t.split("|");
+    g.onmousemove = e=>showTip(e,`<b>${a}</b><br>${b}<br><span style="color:#9a9ab0">${c}</span>`); g.onmouseleave=hideTip; });
+}
+
+function drawGex(el, d){
+  const p = d.gex.perfil.filter(x=>x.call||x.put);
+  if(!p.length){ el.innerHTML = `<div class="empty">Sem perfil</div>`; return; }
+  const W=520, rowH=Math.max(6, Math.min(14, 400/p.length)), H=p.length*rowH+30, mid=W/2+20, half=W/2-70;
+  const mx = Math.max(...p.map(x=>Math.max(Math.abs(x.call),Math.abs(x.put))));
+  const rows = p.slice().sort((a,b)=>b.qqq-a.qqq);
+  const wIdx = rows.map((x,i)=>(x.qqq===d.gex.call_wall_qqq||x.qqq===d.gex.put_wall_qqq)?i:-1).filter(i=>i>=0);
+  const step = Math.ceil(rows.length/14), gap = Math.ceil(14/rowH);
+  let s = `<svg viewBox="0 0 ${W} ${H}"><line x1="${mid}" x2="${mid}" y1="0" y2="${H-24}" stroke="#262636"/>`;
+  rows.forEach((x,i)=>{
+    const yy=i*rowH, h=Math.max(2,rowH-2), wc=Math.abs(x.call)/mx*half, wp=Math.abs(x.put)/mx*half;
+    const isW = x.qqq===d.gex.call_wall_qqq || x.qqq===d.gex.put_wall_qqq;
+    s += `<g class="gb" data-t="${x.qqq}|${x.nq}|${x.call}|${x.put}">
+      <rect x="0" y="${yy}" width="${W}" height="${rowH}" fill="transparent"/>
+      <rect x="${mid+1}" y="${yy+1}" width="${wc}" height="${h}" rx="2" fill="var(--call)"/>
+      <rect x="${mid-1-wp}" y="${yy+1}" width="${wp}" height="${h}" rx="2" fill="var(--put)"/>
+      ${(isW || (i%step===0 && !wIdx.some(w=>Math.abs(w-i)<=gap)))?`<text x="4" y="${yy+h}" fill="${isW?"#e9e9f2":"#5c5c72"}" font-size="10" font-weight="${isW?700:400}">${fmt(x.nq,0)}${isW?(x.qqq===d.gex.call_wall_qqq?" · call wall":" · put wall"):""}</text>`:""}
+    </g>`;
+  });
+  s += `<text x="${mid}" y="${H-6}" fill="#5c5c72" font-size="10" text-anchor="middle">GEX em M$ por 1% · máx ${fmt(mx,0)}</text></svg>`;
+  el.innerHTML = s;
+  el.querySelectorAll(".gb").forEach(g=>{ const [q,n,c,pt]=g.dataset.t.split("|");
+    g.onmousemove=e=>showTip(e,`<b>NQ ${fmt(+n,0)}</b> (QQQ ${q})<br><span style="color:var(--call)">■</span> Calls ${fmt(+c,1)} M$<br><span style="color:var(--put)">■</span> Puts ${fmt(+pt,1)} M$`); g.onmouseleave=hideTip; });
+}
+
+/* ---------------- Forward test ---------------- */
+async function renderForward(){
+  const el = $("#forward"); const f = await getJSON("data/forward.json");
+  const days = await Promise.all(INDEX.slice().reverse().map(x=>getJSON(`data/days/${x}.json`)));
+  if(!f || !f.dias){ el.innerHTML = `<h2>Forward test</h2><p class="note">Resultados reais, dia a dia, desde que o sistema começou a correr.</p><div class="empty">Ainda não há dias completos avaliados. O primeiro aparece depois do fecho (16:00 ET · 21:00 em Lisboa).</div>`+daysTable(days); return; }
+  const t = Object.entries(f.por_tipo);
+  el.innerHTML = `<h2>Forward test</h2><p class="note">${f.dias} dias completos. Com menos de ~50 toques por grupo, as percentagens ainda são ruído.</p>
+    <div class="cards">
+      ${Object.entries(f.contencao).map(([k,v])=>`<div class="card"><div class="k">Range RTH dentro de ±${k.replace(".",",")}σ</div><div class="v">${pct(v.range_dentro_pct)}</div><div class="s">fecho dentro: ${pct(v.fecho_dentro_pct)}</div></div>`).join("")}
+    </div>
+    <h3>O que acontece no toque</h3>
+    <table><thead><tr><th>Grupo</th><th class="n">Níveis</th><th class="n">Toques</th><th class="n">Reverteu</th><th class="n">Rompeu</th><th class="n">Indefinido</th><th class="n">Taxa de reversão</th></tr></thead><tbody>
+    ${t.map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.niveis}</td><td class="n">${v.toques}</td><td class="n res-reverteu">${v.reverteu}</td><td class="n res-rompeu">${v.rompeu}</td><td class="n">${v.indefinido}</td><td class="n"><b>${pct(v.taxa_reversao_pct)}</b></td></tr>`).join("")}
+    </tbody></table>
+    <p class="note" style="margin-top:8px">"Reverteu" = andou 0,30σ a favor do fade antes de 0,15σ contra (≈2R). Com 2R, o ponto de equilíbrio é ~33% de reversões.</p>`+daysTable(days);
+}
+function daysTable(days){
+  days = days.filter(Boolean); if(!days.length) return "";
+  return `<h3>Dias</h3><table><thead><tr><th>Data</th><th class="n">σ (pts)</th><th>Gamma</th><th class="n">Range (σ)</th><th>Dentro ±1σ</th><th class="n">Zonas</th><th>Zonas tocadas</th></tr></thead><tbody>
+  ${days.map(d=>{const r=d.resultado; const z=(r?.niveis||[]).filter(n=>n.tipo==="zona"&&n.resultado!=="sem toque");
+    return `<tr><td>${d.data}${r?.parcial?" <span class='tag'>parcial</span>":""}</td><td class="n">${fmt(d.sigma_pts)}</td><td>${d.gex.regime}</td><td class="n">${r?fmt(r.range_em_sigma,2):"—"}</td><td>${r?(r.contencao["1"]?.range_dentro?"<span class='res-reverteu'>sim</span>":"<span class='res-rompeu'>não</span>"):"—"}</td><td class="n">${d.zonas.length}</td><td>${z.map(n=>`<span class="${resClass(n.resultado)}">${n.resultado}</span>`).join(", ")||"—"}</td></tr>`}).join("")}
+  </tbody></table>`;
+}
+
+/* ---------------- Backtest ---------------- */
+async function renderBacktest(){
+  const el = $("#backtest"); const b = await getJSON("data/backtest.json");
+  if(!b){ el.innerHTML = `<h2>Backtest</h2><div class="empty">Ainda não foi corrido. No GitHub: Actions → Daily → Run workflow → <code>backtest</code>.</div>`; return; }
+  const rows = b.tabela;
+  el.innerHTML = `<h2>Backtest das bandas (${b.inicio} → ${b.fim})</h2>
+    <p class="note">Nasdaq-100 (^NDX) diário, banda ancorada no fecho anterior. Dados diários não dizem a ordem dos movimentos, por isso a reacção é medida pelo fecho. O GEX não entra (precisaria de option chains históricas pagas).</p>
+    <div class="cards">
+      <div class="card"><div class="k">Range médio do dia</div><div class="v">${fmt(b.range_medio_em_sigma_iv,2)}σ</div><div class="s">em sigmas de IV</div></div>
+      <div class="card"><div class="k">IV / HV média</div><div class="v">${fmt(b.iv_media_sobre_hv,2)}×</div><div class="s">&gt;1 = IV sobrestima o movimento</div></div>
+    </div>
+    <h3>Contenção e reacção ao toque</h3>
+    <table><thead><tr><th>Fonte</th><th class="n">Banda</th><th>Período</th><th class="n">Dias</th><th class="n">Range dentro</th><th class="n">Fecho dentro</th><th class="n">Dias c/ toque</th><th class="n">Fechou dentro após toque</th><th class="n">Reversão ≥0,3σ</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td>${r.fonte}</td><td class="n">±${String(r.k).replace(".",",")}σ</td><td>${r.periodo}</td><td class="n">${r.dias}</td><td class="n"><b>${pct(r.range_dentro_pct)}</b></td><td class="n">${pct(r.fecho_dentro_pct)}</td><td class="n">${pct(r.dias_com_toque_pct)}</td><td class="n">${pct(r.fechou_dentro_apos_toque_pct)}</td><td class="n">${pct(r.reversao_forte_apos_toque_pct)}</td></tr>`).join("")}
+    </tbody></table>
+    <h3>Range dentro de ±1σ (IV), por ano</h3><div class="chart" id="yearc"></div>`;
+  drawYears($("#yearc"), b.por_ano);
+}
+function drawYears(el, ys){
+  const W=900,H=220,L=36,B=24,T=10, bw=(W-L)/ys.length;
+  const y = v => T + (100-v)/100*(H-T-B);
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  [0,25,50,75,100].forEach(v=> s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#1d1d2a"/><text x="${L-6}" y="${y(v)+3}" fill="#5c5c72" font-size="10" text-anchor="end">${v}%</text>`);
+  ys.forEach((a,i)=>{ const x=L+i*bw+1, v=a.range_dentro_pct||0;
+    s+=`<g class="yb" data-t="${a.ano}|${a.range_dentro_pct}|${a.fechou_dentro_apos_toque_pct}|${a.dias}"><rect x="${x}" y="${T}" width="${bw-2}" height="${H-T-B}" fill="transparent"/>
+      <path d="M${x},${y(0)} V${y(v)+4} q0,-4 4,-4 h${bw-10} q4,0 4,4 V${y(0)}Z" fill="#8b7bff"/>
+      ${i%2===0?`<text x="${x+(bw-2)/2}" y="${H-8}" fill="#5c5c72" font-size="10" text-anchor="middle">${String(a.ano).slice(2)}</text>`:""}</g>`;});
+  s+=`</svg>`; el.innerHTML=s;
+  el.querySelectorAll(".yb").forEach(g=>{const [a,r,f,n]=g.dataset.t.split("|"); g.onmousemove=e=>showTip(e,`<b>${a}</b> · ${n} dias<br>Range dentro ±1σ: ${pct(+r)}<br>Fechou dentro após toque: ${pct(+f)}`); g.onmouseleave=hideTip;});
+}
+
+/* ---------------- Como funciona ---------------- */
+function renderComo(){
+  $("#como").innerHTML = `<h2>Como funciona</h2>
+  <p class="body"><b>Bandas de IV.</b> σ diário = fecho anterior × VXN × √(1/252). As bandas ±1σ e ±1,5σ saem do fecho anterior do NQ. A HV (Yang-Zhang, 20 dias) e o straddle ATM do QQQ servem para comparar.</p>
+  <p class="body"><b>GEX.</b> Para cada strike do QQQ (vencimentos até 35 dias): gamma × open interest × 100 × preço² × 1%. Calls contam positivo, puts negativo (assume dealers comprados em calls e vendidos em puts). Call wall = strike com mais gamma de calls; put wall = strike com mais gamma de puts; gamma flip = preço onde o GEX total muda de sinal. Tudo é convertido para NQ pelo rácio NQ/QQQ.</p>
+  <p class="body"><b>Confluência.</b> Quando uma banda e uma wall ficam a menos de 0,15σ uma da outra, nasce uma zona.</p>
+  <p class="body"><b>Forward test.</b> Depois do fecho, para cada nível vê-se se o preço tocou e, a partir daí, se andou 0,30σ a favor de um fade antes de 0,15σ contra (barras de 5 minutos, sessão RTH 9:30–16:00 ET). Se as duas coisas acontecem na mesma barra conta como "rompeu".</p>
+  <p class="body"><b>Limitações.</b> Dados do Yahoo (gratuitos, não oficiais). O open interest é do fecho anterior. O GEX é uma estimativa do posicionamento dos dealers, não uma medição.</p>
+  <p class="body" style="color:var(--muted)">Ferramenta de estudo: não é aconselhamento financeiro.</p>`;
+}
+
+(async()=>{
+  INDEX = (await getJSON("data/index.json")) || [];
+  renderHoje(); renderForward(); renderBacktest(); renderComo();
+})();
+</script>
+</body>
+</html>
