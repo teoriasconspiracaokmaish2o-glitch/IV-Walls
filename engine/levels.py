@@ -7,7 +7,7 @@ import pandas as pd
 
 from . import config as C
 from .contracts import front_contract, is_roll_week
-from .data import daily, option_chain
+from .data import daily, intraday, option_chain
 from .models import gamma_flip, gex_table, net_gex_at, yang_zhang
 
 
@@ -39,7 +39,21 @@ def compute(d: date) -> dict:
     if nq.empty or vxn.empty or qqq.empty:
         raise RuntimeError("Faltam dados diários antes desta data")
 
+    # âncora: fecho RTH (última barra de 5 min antes das 16:00 ET) da sessão anterior.
+    # O "Close" diário do Yahoo para futuros não coincide com nenhum fecho útil.
     prev_close = float(nq["Close"].iloc[-1])
+    ancora_tipo = "fecho diário Yahoo"
+    prev_day = nq.index[-1].date()
+    try:
+        bars = intraday(contrato, period="5d")
+        end = datetime.combine(prev_day, time(*C.RTH_CLOSE), tzinfo=C.ET)
+        start = datetime.combine(prev_day, time(*C.RTH_OPEN), tzinfo=C.ET)
+        b = bars[(bars.index >= start) & (bars.index < end)]
+        if len(b) >= 60:                         # sessão quase completa
+            prev_close = float(b["Close"].iloc[-1])
+            ancora_tipo = "fecho RTH 16:00 ET"
+    except Exception as e:
+        print(f"AVISO: sem barras intradiárias para a âncora ({e}); a usar o fecho diário")
     iv = float(vxn["Close"].iloc[-1]) / 100
     hv = yang_zhang(nq, 20)
     day_factor = 1 / math.sqrt(252)
@@ -124,7 +138,7 @@ def compute(d: date) -> dict:
         "contrato": contrato, "contrato_fallback": fallback,
         "vencimento_contrato": fc["vencimento"], "semana_roll": is_roll_week(d),
         "nq_fecho_anterior": round(prev_close, 2),
-        "data_fecho_anterior": nq.index[-1].date().isoformat(),
+        "data_fecho_anterior": nq.index[-1].date().isoformat(), "ancora_tipo": ancora_tipo,
         "iv": round(iv, 4),
         "hv20": round(hv, 4),
         "sigma_pts": round(sigma, 1),

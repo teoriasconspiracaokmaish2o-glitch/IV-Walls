@@ -104,7 +104,7 @@ async function renderHoje(dateStr){
   el.innerHTML = `
     <div class="row" style="justify-content:space-between">
       <div><h2>Níveis de ${dateStr}</h2>
-      <p class="note">Contrato <b>${d.contrato?d.contrato.replace(".CME",""):"NQ=F (genérico)"}</b>${d.vencimento_contrato?` (vence ${d.vencimento_contrato})`:""}. Âncora: fecho de ${d.data_fecho_anterior} (${fmt(d.nq_fecho_anterior,2)}). Calculado às ${d.gerado_em.slice(11,16)} ET.</p></div>
+      <p class="note">Contrato <b>${d.contrato?d.contrato.replace(".CME",""):"NQ=F (genérico)"}</b>${d.vencimento_contrato?` (vence ${d.vencimento_contrato})`:""}. Âncora: ${d.ancora_tipo||'fecho'} de ${d.data_fecho_anterior} (${fmt(d.nq_fecho_anterior,2)}). Calculado às ${d.gerado_em.slice(11,16)} ET.</p></div>
       <select id="dsel">${opts}</select>
     </div>
     ${(!d.contrato || d.contrato_fallback || r?.excluir) ? `<div class="warnbox">Este dia não usou o contrato certo (dados genéricos NQ=F). Os níveis podem estar desfasados do teu gráfico e o dia fica fora das estatísticas.</div>`:""}
