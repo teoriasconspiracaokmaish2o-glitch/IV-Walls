@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from . import config as C
+from .contracts import front_contract, is_roll_week
 from .data import daily, option_chain
 from .models import gamma_flip, gex_table, net_gex_at, yang_zhang
 
@@ -23,7 +24,16 @@ def _mid(row) -> float:
 
 def compute(d: date) -> dict:
     # --- preços e volatilidade (só dados anteriores ao dia d)
-    nq = _prev(daily(C.SYMBOL_FUT, start="2024-01-01"), d)
+    fc = front_contract(d)
+    contrato, fallback = fc["simbolo"], False
+    try:
+        nq = _prev(daily(contrato, start="2024-01-01"), d)
+        if nq.empty or (pd.Timestamp(d) - nq.index[-1]).days > 6 or len(nq) < 25:
+            raise RuntimeError("histórico insuficiente")
+    except Exception as e:
+        print(f"AVISO: sem dados de {contrato} ({e}); a usar {C.SYMBOL_FUT}")
+        contrato, fallback = C.SYMBOL_FUT, True
+        nq = _prev(daily(C.SYMBOL_FUT, start="2024-01-01"), d)
     vxn = _prev(daily(C.SYMBOL_IV, start="2024-01-01"), d)
     qqq = _prev(daily(C.SYMBOL_ETF, start="2024-01-01"), d)
     if nq.empty or vxn.empty or qqq.empty:
@@ -111,6 +121,8 @@ def compute(d: date) -> dict:
     return {
         "data": d.isoformat(),
         "gerado_em": datetime.now(C.ET).isoformat(timespec="minutes"),
+        "contrato": contrato, "contrato_fallback": fallback,
+        "vencimento_contrato": fc["vencimento"], "semana_roll": is_roll_week(d),
         "nq_fecho_anterior": round(prev_close, 2),
         "data_fecho_anterior": nq.index[-1].date().isoformat(),
         "iv": round(iv, 4),

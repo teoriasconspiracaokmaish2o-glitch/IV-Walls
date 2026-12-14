@@ -104,9 +104,11 @@ async function renderHoje(dateStr){
   el.innerHTML = `
     <div class="row" style="justify-content:space-between">
       <div><h2>Níveis de ${dateStr}</h2>
-      <p class="note">Âncora: fecho de ${d.data_fecho_anterior} (${fmt(d.nq_fecho_anterior,2)}). Calculado às ${d.gerado_em.slice(11,16)} ET.</p></div>
+      <p class="note">Contrato <b>${d.contrato?d.contrato.replace(".CME",""):"NQ=F (genérico)"}</b>${d.vencimento_contrato?` (vence ${d.vencimento_contrato})`:""}. Âncora: fecho de ${d.data_fecho_anterior} (${fmt(d.nq_fecho_anterior,2)}). Calculado às ${d.gerado_em.slice(11,16)} ET.</p></div>
       <select id="dsel">${opts}</select>
     </div>
+    ${(!d.contrato || d.contrato_fallback || r?.excluir) ? `<div class="warnbox">Este dia não usou o contrato certo (dados genéricos NQ=F). Os níveis podem estar desfasados do teu gráfico e o dia fica fora das estatísticas.</div>`:""}
+    ${d.semana_roll ? `<div class="warnbox" style="background:rgba(91,140,255,.08);border-color:rgba(91,140,255,.3);color:#b8ccff">Semana de roll: no TradingView usa o contrato ${d.contrato?d.contrato.replace(".CME",""):""} (o NQ1! já deve estar nele).</div>`:""}
     ${r && r.parcial ? `<div class="warnbox">Sessão ainda a decorrer: resultados parciais (actualizado às ${r.atualizado_em.slice(11,16)} ET).</div>`:""}
     <div class="cards">
       <div class="card"><div class="k">σ diário (IV · VXN ${fmt(d.iv*100,1)}%)</div><div class="v">±${fmt(d.sigma_pts)}</div><div class="s">pontos de NQ</div></div>
@@ -193,7 +195,7 @@ async function renderForward(){
   const days = await Promise.all(INDEX.slice().reverse().map(x=>getJSON(`data/days/${x}.json`)));
   if(!f || !f.dias){ el.innerHTML = `<h2>Forward test</h2><p class="note">Resultados reais, dia a dia, desde que o sistema começou a correr.</p><div class="empty">Ainda não há dias completos avaliados. O primeiro aparece depois do fecho (16:00 ET · 21:00 em Lisboa).</div>`+daysTable(days); return; }
   const t = Object.entries(f.por_tipo);
-  el.innerHTML = `<h2>Forward test</h2><p class="note">${f.dias} dias completos. Com menos de ~50 toques por grupo, as percentagens ainda são ruído.</p>
+  el.innerHTML = `<h2>Forward test</h2><p class="note">${f.dias} dias completos${f.dias_excluidos?.length?` (${f.dias_excluidos.length} excluídos por dados do contrato errado: ${f.dias_excluidos.join(", ")})`:""}. Com menos de ~50 toques por grupo, as percentagens ainda são ruído.</p>
     <div class="cards">
       ${Object.entries(f.contencao).map(([k,v])=>`<div class="card"><div class="k">Range RTH dentro de ±${k.replace(".",",")}σ</div><div class="v">${pct(v.range_dentro_pct)}</div><div class="s">fecho dentro: ${pct(v.fecho_dentro_pct)}</div></div>`).join("")}
     </div>
@@ -215,7 +217,7 @@ function daysTable(days){
   days = days.filter(Boolean); if(!days.length) return "";
   return `<h3>Dias</h3><table><thead><tr><th>Data</th><th class="n">σ (pts)</th><th>Gamma</th><th class="n">Range (σ)</th><th>Dentro ±1σ</th><th class="n">Zonas</th><th>Zonas tocadas</th></tr></thead><tbody>
   ${days.map(d=>{const r=d.resultado; const z=(r?.niveis||[]).filter(n=>n.tipo==="zona"&&n.resultado!=="sem toque");
-    return `<tr><td>${d.data}${r?.parcial?" <span class='tag'>parcial</span>":""}</td><td class="n">${fmt(d.sigma_pts)}</td><td>${d.gex.regime}</td><td class="n">${r?fmt(r.range_em_sigma,2):"—"}</td><td>${r?(r.contencao["1"]?.range_dentro?"<span class='res-reverteu'>sim</span>":"<span class='res-rompeu'>não</span>"):"—"}</td><td class="n">${d.zonas.length}</td><td>${z.map(n=>`<span class="${resClass(n.resultado)}">${n.resultado}</span>`).join(", ")||"—"}</td></tr>`}).join("")}
+    return `<tr><td>${d.data}${r?.parcial?" <span class='tag'>parcial</span>":""}${(!d.contrato||d.contrato_fallback||r?.excluir)?" <span class='tag'>excluído</span>":""}</td><td class="n">${fmt(d.sigma_pts)}</td><td>${d.gex.regime}</td><td class="n">${r?fmt(r.range_em_sigma,2):"—"}</td><td>${r?(r.contencao["1"]?.range_dentro?"<span class='res-reverteu'>sim</span>":"<span class='res-rompeu'>não</span>"):"—"}</td><td class="n">${d.zonas.length}</td><td>${z.map(n=>`<span class="${resClass(n.resultado)}">${n.resultado}</span>`).join(", ")||"—"}</td></tr>`}).join("")}
   </tbody></table>`;
 }
 
@@ -281,6 +283,7 @@ function drawYears(el, ys){
 /* ---------------- Como funciona ---------------- */
 function renderComo(){
   $("#como").innerHTML = `<h2>Como funciona</h2>
+  <p class="body"><b>Contrato.</b> O código escolhe sozinho o contrato da frente do NQ pelo calendário do CME (vencimento na 3.ª sexta de mar/jun/set/dez, roll na quinta-feira 8 dias antes), igual ao NQ1! do TradingView. Se o Yahoo não tiver dados desse contrato, usa o NQ=F genérico e o dia fica fora das estatísticas.</p>
   <p class="body"><b>Bandas de IV.</b> σ diário = fecho anterior × VXN × √(1/252). As bandas ±1σ e ±1,5σ saem do fecho anterior do NQ. A HV (Yang-Zhang, 20 dias) e o straddle ATM do QQQ servem para comparar.</p>
   <p class="body"><b>GEX.</b> Para cada strike do QQQ (vencimentos até 35 dias): gamma × open interest × 100 × preço² × 1%. Calls contam positivo, puts negativo (assume dealers comprados em calls e vendidos em puts). Call wall = strike com mais gamma de calls; put wall = strike com mais gamma de puts; gamma flip = preço onde o GEX total muda de sinal. Tudo é convertido para NQ pelo rácio NQ/QQQ.</p>
   <p class="body"><b>Confluência.</b> Quando uma banda e uma wall ficam a menos de 0,15σ uma da outra, nasce uma zona.</p>

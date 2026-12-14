@@ -26,3 +26,8 @@ NEAR_SIGMA = 0.05       # "toque próximo": conta como toque a menos de 0,05σ d
 NEAR_MIN_PTS = 8        # ...com um mínimo de 8 pontos
 STOP_GRID = [0.10, 0.15, 0.20, 0.30]     # stops testados (em σ)
 TARGET_GRID = [0.15, 0.25, 0.30, 0.50, 0.75]  # alvos testados (em σ)
+
+# --- v3: contrato de futuros
+FUT_ROOT = "NQ"
+FUT_EXCHANGE = "CME"            # formato Yahoo: NQH27.CME
+ROLL_DAYS_BEFORE_EXPIRY = 8     # roll na quinta-feira 8 dias antes do vencimento (convenção do CME)

@@ -108,9 +108,21 @@ def react(bars: pd.DataFrame, level: float, side: str, sigma: float, near: float
 def evaluate(day: dict) -> dict | None:
     d = date.fromisoformat(day["data"])
     age = (datetime.now(C.ET).date() - d).days
-    bars = _session(intraday(C.SYMBOL_FUT, period="5d" if age < 5 else "60d"), d)
+    period = "5d" if age < 5 else "60d"
+    contrato = day.get("contrato") or C.SYMBOL_FUT
+    try:
+        bars = _session(intraday(contrato, period=period), d)
+    except Exception:
+        bars = pd.DataFrame()
+    contrato_eval = contrato
+    if bars.empty and contrato != C.SYMBOL_FUT:
+        print(f"AVISO: sem barras de {contrato}; a usar {C.SYMBOL_FUT}")
+        contrato_eval = C.SYMBOL_FUT
+        bars = _session(intraday(C.SYMBOL_FUT, period=period), d)
     if bars.empty:
         return None
+    # fora das estatísticas se os níveis e as barras não vierem do mesmo contrato garantido
+    excluir = bool(day.get("contrato_fallback")) or contrato_eval != contrato
     now = datetime.now(C.ET)
     parcial = now < datetime.combine(d, time(*C.RTH_CLOSE), tzinfo=C.ET)
     rth_open = float(bars["Open"].iloc[0])
@@ -133,7 +145,7 @@ def evaluate(day: dict) -> dict | None:
     hod_t = bars["High"].idxmax().strftime("%H:%M")
     lod_t = bars["Low"].idxmin().strftime("%H:%M")
     return {
-        "parcial": parcial,
+        "parcial": parcial, "excluir": excluir, "contrato": contrato_eval,
         "atualizado_em": now.isoformat(timespec="minutes"),
         "abertura_rth": round(rth_open, 2), "hod": round(hi, 2), "lod": round(lo, 2), "fecho_rth": round(cl, 2),
         "hora_hod": hod_t, "hora_lod": lod_t,
@@ -196,7 +208,9 @@ def summarize(ns: list[dict]) -> dict:
 
 def aggregate(days: list[dict]) -> dict:
     done = [x for x in days if x.get("resultado") and not x["resultado"]["parcial"]]
-    out = {"dias": len(done), "contencao": {}, "por_tipo": {}, "contexto": {},
+    excl = [x for x in done if x["resultado"].get("excluir") or not x.get("contrato")]
+    done = [x for x in done if x not in excl]
+    out = {"dias": len(done), "dias_excluidos": [x["data"] for x in excl], "contencao": {}, "por_tipo": {}, "contexto": {},
            "parametros": {"alvo": C.TARGET_SIGMA, "stop": C.STOP_SIGMA}}
     for k in C.BANDS:
         key = f"{k:g}"
