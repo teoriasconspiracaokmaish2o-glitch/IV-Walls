@@ -1,0 +1,291 @@
+{
+ "gerado_em": "2026-12-14T18:14-05:00",
+ "dias": 728,
+ "inicio": "2024-01-18",
+ "fim": "2026-12-14",
+ "buckets": [
+  "<0,5σ",
+  "0,5–0,75σ",
+  "0,75–1σ",
+  "1–1,25σ",
+  ">1,25σ"
+ ],
+ "tabela": [
+  {
+   "hora": "10:30",
+   "n": 718,
+   "celulas": [
+    {
+     "bucket": "<0,5σ",
+     "n": 372,
+     "hod_pct": 30.6,
+     "lod_pct": 43.5,
+     "ambos_pct": 0.8,
+     "ext_mediana": 0.32
+    },
+    {
+     "bucket": "0,5–0,75σ",
+     "n": 221,
+     "hod_pct": 39.4,
+     "lod_pct": 49.8,
+     "ambos_pct": 3.2,
+     "ext_mediana": 0.36
+    },
+    {
+     "bucket": "0,75–1σ",
+     "n": 82,
+     "hod_pct": 43.9,
+     "lod_pct": 54.9,
+     "ambos_pct": 8.5,
+     "ext_mediana": 0.34
+    },
+    {
+     "bucket": "1–1,25σ",
+     "n": 30,
+     "hod_pct": 80.0,
+     "lod_pct": 40.0,
+     "ambos_pct": 20.0,
+     "ext_mediana": 0.25
+    },
+    {
+     "bucket": ">1,25σ",
+     "n": 13,
+     "hod_pct": 84.6,
+     "lod_pct": 38.5,
+     "ambos_pct": 23.1,
+     "ext_mediana": 0.14
+    }
+   ]
+  },
+  {
+   "hora": "11:30",
+   "n": 718,
+   "celulas": [
+    {
+     "bucket": "<0,5σ",
+     "n": 215,
+     "hod_pct": 35.3,
+     "lod_pct": 54.4,
+     "ambos_pct": 5.6,
+     "ext_mediana": 0.22
+    },
+    {
+     "bucket": "0,5–0,75σ",
+     "n": 265,
+     "hod_pct": 44.2,
+     "lod_pct": 63.0,
+     "ambos_pct": 15.1,
+     "ext_mediana": 0.19
+    },
+    {
+     "bucket": "0,75–1σ",
+     "n": 139,
+     "hod_pct": 56.8,
+     "lod_pct": 57.6,
+     "ambos_pct": 18.7,
+     "ext_mediana": 0.22
+    },
+    {
+     "bucket": "1–1,25σ",
+     "n": 54,
+     "hod_pct": 68.5,
+     "lod_pct": 57.4,
+     "ambos_pct": 27.8,
+     "ext_mediana": 0.16
+    },
+    {
+     "bucket": ">1,25σ",
+     "n": 45,
+     "hod_pct": 84.4,
+     "lod_pct": 48.9,
+     "ambos_pct": 33.3,
+     "ext_mediana": 0.2
+    }
+   ]
+  },
+  {
+   "hora": "12:30",
+   "n": 718,
+   "celulas": [
+    {
+     "bucket": "<0,5σ",
+     "n": 158,
+     "hod_pct": 50.6,
+     "lod_pct": 56.3,
+     "ambos_pct": 13.9,
+     "ext_mediana": 0.12
+    },
+    {
+     "bucket": "0,5–0,75σ",
+     "n": 261,
+     "hod_pct": 51.0,
+     "lod_pct": 72.0,
+     "ambos_pct": 26.4,
+     "ext_mediana": 0.12
+    },
+    {
+     "bucket": "0,75–1σ",
+     "n": 155,
+     "hod_pct": 54.8,
+     "lod_pct": 72.3,
+     "ambos_pct": 30.3,
+     "ext_mediana": 0.08
+    },
+    {
+     "bucket": "1–1,25σ",
+     "n": 81,
+     "hod_pct": 66.7,
+     "lod_pct": 59.3,
+     "ambos_pct": 27.2,
+     "ext_mediana": 0.13
+    },
+    {
+     "bucket": ">1,25σ",
+     "n": 63,
+     "hod_pct": 87.3,
+     "lod_pct": 50.8,
+     "ambos_pct": 38.1,
+     "ext_mediana": 0.14
+    }
+   ]
+  },
+  {
+   "hora": "13:30",
+   "n": 718,
+   "celulas": [
+    {
+     "bucket": "<0,5σ",
+     "n": 124,
+     "hod_pct": 56.5,
+     "lod_pct": 63.7,
+     "ambos_pct": 25.0,
+     "ext_mediana": 0.09
+    },
+    {
+     "bucket": "0,5–0,75σ",
+     "n": 237,
+     "hod_pct": 62.0,
+     "lod_pct": 75.1,
+     "ambos_pct": 39.7,
+     "ext_mediana": 0.03
+    },
+    {
+     "bucket": "0,75–1σ",
+     "n": 172,
+     "hod_pct": 58.1,
+     "lod_pct": 84.9,
+     "ambos_pct": 43.0,
+     "ext_mediana": 0.03
+    },
+    {
+     "bucket": "1–1,25σ",
+     "n": 98,
+     "hod_pct": 68.4,
+     "lod_pct": 66.3,
+     "ambos_pct": 36.7,
+     "ext_mediana": 0.05
+    },
+    {
+     "bucket": ">1,25σ",
+     "n": 87,
+     "hod_pct": 82.8,
+     "lod_pct": 58.6,
+     "ambos_pct": 41.4,
+     "ext_mediana": 0.11
+    }
+   ]
+  },
+  {
+   "hora": "14:30",
+   "n": 718,
+   "celulas": [
+    {
+     "bucket": "<0,5σ",
+     "n": 88,
+     "hod_pct": 65.9,
+     "lod_pct": 72.7,
+     "ambos_pct": 43.2,
+     "ext_mediana": 0.03
+    },
+    {
+     "bucket": "0,5–0,75σ",
+     "n": 225,
+     "hod_pct": 69.3,
+     "lod_pct": 83.1,
+     "ambos_pct": 53.8,
+     "ext_mediana": 0.0
+    },
+    {
+     "bucket": "0,75–1σ",
+     "n": 182,
+     "hod_pct": 71.4,
+     "lod_pct": 85.2,
+     "ambos_pct": 56.6,
+     "ext_mediana": 0.0
+    },
+    {
+     "bucket": "1–1,25σ",
+     "n": 115,
+     "hod_pct": 67.0,
+     "lod_pct": 76.5,
+     "ambos_pct": 44.3,
+     "ext_mediana": 0.02
+    },
+    {
+     "bucket": ">1,25σ",
+     "n": 108,
+     "hod_pct": 84.3,
+     "lod_pct": 66.7,
+     "ambos_pct": 50.9,
+     "ext_mediana": 0.0
+    }
+   ]
+  },
+  {
+   "hora": "15:30",
+   "n": 718,
+   "celulas": [
+    {
+     "bucket": "<0,5σ",
+     "n": 72,
+     "hod_pct": 76.4,
+     "lod_pct": 88.9,
+     "ambos_pct": 65.3,
+     "ext_mediana": 0.0
+    },
+    {
+     "bucket": "0,5–0,75σ",
+     "n": 207,
+     "hod_pct": 83.6,
+     "lod_pct": 89.4,
+     "ambos_pct": 72.9,
+     "ext_mediana": 0.0
+    },
+    {
+     "bucket": "0,75–1σ",
+     "n": 189,
+     "hod_pct": 79.9,
+     "lod_pct": 91.0,
+     "ambos_pct": 70.9,
+     "ext_mediana": 0.0
+    },
+    {
+     "bucket": "1–1,25σ",
+     "n": 117,
+     "hod_pct": 83.8,
+     "lod_pct": 88.0,
+     "ambos_pct": 71.8,
+     "ext_mediana": 0.0
+    },
+    {
+     "bucket": ">1,25σ",
+     "n": 133,
+     "hod_pct": 88.0,
+     "lod_pct": 78.9,
+     "ambos_pct": 66.9,
+     "ext_mediana": 0.0
+    }
+   ]
+  }
+ ]
+}

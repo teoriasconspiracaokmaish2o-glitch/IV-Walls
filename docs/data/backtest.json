@@ -1,0 +1,305 @@
+{
+ "gerado_em": "2026-12-14T18:14-05:00",
+ "inicio": "2002-01-03",
+ "fim": "2026-12-14",
+ "range_medio_em_sigma_iv": 1.02,
+ "iv_media_sobre_hv": 1.28,
+ "tabela": [
+  {
+   "fonte": "IV (VXN)",
+   "k": 1.0,
+   "periodo": "Tudo",
+   "dias": 6277,
+   "range_dentro_pct": 62.1,
+   "fecho_dentro_pct": 76.9,
+   "dias_com_toque_pct": 37.9,
+   "toques": 2394,
+   "fechou_dentro_apos_toque_pct": 39.4,
+   "reversao_forte_apos_toque_pct": 20.5
+  },
+  {
+   "fonte": "IV (VXN)",
+   "k": 1.0,
+   "periodo": "Últimos 2 anos",
+   "dias": 500,
+   "range_dentro_pct": 60.0,
+   "fecho_dentro_pct": 76.0,
+   "dias_com_toque_pct": 40.0,
+   "toques": 204,
+   "fechou_dentro_apos_toque_pct": 41.2,
+   "reversao_forte_apos_toque_pct": 24.5
+  },
+  {
+   "fonte": "IV (VXN)",
+   "k": 1.5,
+   "periodo": "Tudo",
+   "dias": 6277,
+   "range_dentro_pct": 86.7,
+   "fecho_dentro_pct": 92.1,
+   "dias_com_toque_pct": 13.3,
+   "toques": 838,
+   "fechou_dentro_apos_toque_pct": 40.7,
+   "reversao_forte_apos_toque_pct": 17.2
+  },
+  {
+   "fonte": "IV (VXN)",
+   "k": 1.5,
+   "periodo": "Últimos 2 anos",
+   "dias": 500,
+   "range_dentro_pct": 85.2,
+   "fecho_dentro_pct": 92.0,
+   "dias_com_toque_pct": 14.8,
+   "toques": 75,
+   "fechou_dentro_apos_toque_pct": 46.7,
+   "reversao_forte_apos_toque_pct": 25.3
+  },
+  {
+   "fonte": "IV (VXN)",
+   "k": 2.0,
+   "periodo": "Tudo",
+   "dias": 6277,
+   "range_dentro_pct": 96.0,
+   "fecho_dentro_pct": 97.6,
+   "dias_com_toque_pct": 4.0,
+   "toques": 250,
+   "fechou_dentro_apos_toque_pct": 38.8,
+   "reversao_forte_apos_toque_pct": 18.0
+  },
+  {
+   "fonte": "IV (VXN)",
+   "k": 2.0,
+   "periodo": "Últimos 2 anos",
+   "dias": 500,
+   "range_dentro_pct": 95.0,
+   "fecho_dentro_pct": 97.0,
+   "dias_com_toque_pct": 5.0,
+   "toques": 25,
+   "fechou_dentro_apos_toque_pct": 40.0,
+   "reversao_forte_apos_toque_pct": 20.0
+  },
+  {
+   "fonte": "HV 20d (Yang-Zhang)",
+   "k": 1.0,
+   "periodo": "Tudo",
+   "dias": 6257,
+   "range_dentro_pct": 46.6,
+   "fecho_dentro_pct": 67.6,
+   "dias_com_toque_pct": 53.4,
+   "toques": 3430,
+   "fechou_dentro_apos_toque_pct": 41.0,
+   "reversao_forte_apos_toque_pct": 25.8
+  },
+  {
+   "fonte": "HV 20d (Yang-Zhang)",
+   "k": 1.0,
+   "periodo": "Últimos 2 anos",
+   "dias": 500,
+   "range_dentro_pct": 46.4,
+   "fecho_dentro_pct": 69.4,
+   "dias_com_toque_pct": 53.6,
+   "toques": 279,
+   "fechou_dentro_apos_toque_pct": 45.2,
+   "reversao_forte_apos_toque_pct": 26.5
+  },
+  {
+   "fonte": "HV 20d (Yang-Zhang)",
+   "k": 1.5,
+   "periodo": "Tudo",
+   "dias": 6257,
+   "range_dentro_pct": 73.3,
+   "fecho_dentro_pct": 84.1,
+   "dias_com_toque_pct": 26.7,
+   "toques": 1682,
+   "fechou_dentro_apos_toque_pct": 41.0,
+   "reversao_forte_apos_toque_pct": 24.0
+  },
+  {
+   "fonte": "HV 20d (Yang-Zhang)",
+   "k": 1.5,
+   "periodo": "Últimos 2 anos",
+   "dias": 500,
+   "range_dentro_pct": 74.2,
+   "fecho_dentro_pct": 86.0,
+   "dias_com_toque_pct": 25.8,
+   "toques": 131,
+   "fechou_dentro_apos_toque_pct": 46.6,
+   "reversao_forte_apos_toque_pct": 33.6
+  },
+  {
+   "fonte": "HV 20d (Yang-Zhang)",
+   "k": 2.0,
+   "periodo": "Tudo",
+   "dias": 6257,
+   "range_dentro_pct": 88.2,
+   "fecho_dentro_pct": 93.3,
+   "dias_com_toque_pct": 11.8,
+   "toques": 743,
+   "fechou_dentro_apos_toque_pct": 43.2,
+   "reversao_forte_apos_toque_pct": 24.8
+  },
+  {
+   "fonte": "HV 20d (Yang-Zhang)",
+   "k": 2.0,
+   "periodo": "Últimos 2 anos",
+   "dias": 500,
+   "range_dentro_pct": 88.6,
+   "fecho_dentro_pct": 93.6,
+   "dias_com_toque_pct": 11.4,
+   "toques": 58,
+   "fechou_dentro_apos_toque_pct": 44.8,
+   "reversao_forte_apos_toque_pct": 34.5
+  }
+ ],
+ "por_ano": [
+  {
+   "ano": 2002,
+   "dias": 251,
+   "range_dentro_pct": 61.4,
+   "fechou_dentro_apos_toque_pct": 34.0
+  },
+  {
+   "ano": 2003,
+   "dias": 252,
+   "range_dentro_pct": 72.2,
+   "fechou_dentro_apos_toque_pct": 32.9
+  },
+  {
+   "ano": 2004,
+   "dias": 252,
+   "range_dentro_pct": 61.9,
+   "fechou_dentro_apos_toque_pct": 35.4
+  },
+  {
+   "ano": 2005,
+   "dias": 252,
+   "range_dentro_pct": 59.1,
+   "fechou_dentro_apos_toque_pct": 38.5
+  },
+  {
+   "ano": 2006,
+   "dias": 251,
+   "range_dentro_pct": 59.8,
+   "fechou_dentro_apos_toque_pct": 44.1
+  },
+  {
+   "ano": 2007,
+   "dias": 251,
+   "range_dentro_pct": 62.5,
+   "fechou_dentro_apos_toque_pct": 36.8
+  },
+  {
+   "ano": 2008,
+   "dias": 253,
+   "range_dentro_pct": 48.2,
+   "fechou_dentro_apos_toque_pct": 38.3
+  },
+  {
+   "ano": 2009,
+   "dias": 252,
+   "range_dentro_pct": 67.9,
+   "fechou_dentro_apos_toque_pct": 35.8
+  },
+  {
+   "ano": 2010,
+   "dias": 252,
+   "range_dentro_pct": 66.7,
+   "fechou_dentro_apos_toque_pct": 38.1
+  },
+  {
+   "ano": 2011,
+   "dias": 252,
+   "range_dentro_pct": 62.3,
+   "fechou_dentro_apos_toque_pct": 33.7
+  },
+  {
+   "ano": 2012,
+   "dias": 250,
+   "range_dentro_pct": 65.2,
+   "fechou_dentro_apos_toque_pct": 46.0
+  },
+  {
+   "ano": 2013,
+   "dias": 252,
+   "range_dentro_pct": 65.5,
+   "fechou_dentro_apos_toque_pct": 43.2
+  },
+  {
+   "ano": 2014,
+   "dias": 252,
+   "range_dentro_pct": 61.1,
+   "fechou_dentro_apos_toque_pct": 50.0
+  },
+  {
+   "ano": 2015,
+   "dias": 252,
+   "range_dentro_pct": 59.5,
+   "fechou_dentro_apos_toque_pct": 33.0
+  },
+  {
+   "ano": 2016,
+   "dias": 252,
+   "range_dentro_pct": 65.5,
+   "fechou_dentro_apos_toque_pct": 41.4
+  },
+  {
+   "ano": 2017,
+   "dias": 251,
+   "range_dentro_pct": 74.5,
+   "fechou_dentro_apos_toque_pct": 51.6
+  },
+  {
+   "ano": 2018,
+   "dias": 251,
+   "range_dentro_pct": 54.2,
+   "fechou_dentro_apos_toque_pct": 36.8
+  },
+  {
+   "ano": 2019,
+   "dias": 252,
+   "range_dentro_pct": 65.9,
+   "fechou_dentro_apos_toque_pct": 44.2
+  },
+  {
+   "ano": 2020,
+   "dias": 253,
+   "range_dentro_pct": 62.8,
+   "fechou_dentro_apos_toque_pct": 34.7
+  },
+  {
+   "ano": 2021,
+   "dias": 252,
+   "range_dentro_pct": 70.2,
+   "fechou_dentro_apos_toque_pct": 48.0
+  },
+  {
+   "ano": 2022,
+   "dias": 251,
+   "range_dentro_pct": 49.4,
+   "fechou_dentro_apos_toque_pct": 33.1
+  },
+  {
+   "ano": 2023,
+   "dias": 250,
+   "range_dentro_pct": 61.2,
+   "fechou_dentro_apos_toque_pct": 37.1
+  },
+  {
+   "ano": 2024,
+   "dias": 252,
+   "range_dentro_pct": 56.0,
+   "fechou_dentro_apos_toque_pct": 42.0
+  },
+  {
+   "ano": 2025,
+   "dias": 250,
+   "range_dentro_pct": 63.6,
+   "fechou_dentro_apos_toque_pct": 38.3
+  },
+  {
+   "ano": 2026,
+   "dias": 239,
+   "range_dentro_pct": 56.9,
+   "fechou_dentro_apos_toque_pct": 45.2
+  }
+ ]
+}
