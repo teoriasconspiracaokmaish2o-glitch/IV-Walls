@@ -36,7 +36,7 @@ def daily(symbol: str, start: str = "2002-01-01") -> pd.DataFrame:
 def intraday(symbol: str, period: str = "5d", interval: str = "5m") -> pd.DataFrame:
     """Barras intradiárias com índice em hora de Nova Iorque."""
     if FAKE:
-        return _fake_intraday(symbol)
+        return _fake_hourly() if interval == "60m" else _fake_intraday(symbol)
     import yfinance as yf
     for attempt in range(3):
         df = yf.download(symbol, period=period, interval=interval, progress=False, auto_adjust=False)
@@ -114,6 +114,23 @@ def _fake_intraday(symbol):
         o = np.r_[price, c[:-1]]
         h = np.maximum(o, c) + np.abs(rng.normal(0, 8, len(idx)))
         lo = np.minimum(o, c) - np.abs(rng.normal(0, 8, len(idx)))
+        frames.append(pd.DataFrame({"Open": o, "High": h, "Low": lo, "Close": c}, index=idx))
+        price = c[-1]
+    return pd.concat(frames)
+
+
+def _fake_hourly():
+    rng = np.random.default_rng(5)
+    today = datetime.now(ET).date()
+    days = pd.bdate_range(today - timedelta(days=720), today - timedelta(days=1))
+    frames = []
+    price = _FAKE_BASE["^NDX"]
+    for d in days:
+        idx = pd.date_range(datetime(d.year, d.month, d.day, 9, 30, tzinfo=ET), periods=7, freq="60min")
+        c = price + np.cumsum(rng.normal(0, 60, 7))
+        o = np.r_[price, c[:-1]]
+        h = np.maximum(o, c) + np.abs(rng.normal(0, 25, 7))
+        lo = np.minimum(o, c) - np.abs(rng.normal(0, 25, 7))
         frames.append(pd.DataFrame({"Open": o, "High": h, "Low": lo, "Close": c}, index=idx))
         price = c[-1]
     return pd.concat(frames)

@@ -20,3 +20,9 @@ STOP_SIGMA = 0.15       # ...antes de andar 0,15σ contra (≈ 2R)
 
 RTH_OPEN = (9, 30)      # sessão regular (hora de Nova Iorque)
 RTH_CLOSE = (16, 0)
+
+# --- v2: medição
+NEAR_SIGMA = 0.05       # "toque próximo": conta como toque a menos de 0,05σ do nível...
+NEAR_MIN_PTS = 8        # ...com um mínimo de 8 pontos
+STOP_GRID = [0.10, 0.15, 0.20, 0.30]     # stops testados (em σ)
+TARGET_GRID = [0.15, 0.25, 0.30, 0.50, 0.75]  # alvos testados (em σ)

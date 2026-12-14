@@ -60,12 +60,14 @@ code{background:var(--panel2);padding:1px 6px;border-radius:5px}
   <button data-tab="hoje" class="on">Níveis do dia</button>
   <button data-tab="forward">Forward test</button>
   <button data-tab="backtest">Backtest</button>
+  <button data-tab="exaustao">Exaustão HOD/LOD</button>
   <button data-tab="como">Como funciona</button>
 </nav>
 <main>
   <section id="hoje"></section>
   <section id="forward" hidden></section>
   <section id="backtest" hidden></section>
+  <section id="exaustao" hidden></section>
   <section id="como" hidden></section>
 </main>
 <div id="tip"></div>
@@ -118,10 +120,10 @@ async function renderHoje(dateStr){
       <div><h3>Perfil de GEX (QQQ → NQ)</h3><div class="legend"><span><i style="background:var(--call)"></i>Calls (gamma +)</span><span><i style="background:var(--put)"></i>Puts (gamma −)</span></div><div class="chart" id="gexc"></div></div>
     </div>
     <h3>Tabela</h3>
-    <table><thead><tr><th>Nível</th><th>Tipo</th><th class="n">Preço</th><th class="n">vs fecho</th>${r?"<th>Toque (ET)</th><th>Resultado</th>":""}</tr></thead><tbody>
-    ${niveis.map(n=>{const x=byId[n.id]; return `<tr><td>${n.nome}</td><td><span class="tag ${n.tipo}">${tipoNome[n.tipo]}</span></td><td class="n">${fmt(n.preco)}</td><td class="n">${n.preco>=d.nq_fecho_anterior?"+":""}${fmt(n.preco-d.nq_fecho_anterior)}</td>${r?`<td>${x?.toque||"—"}</td><td class="${resClass(x?.resultado)}">${x?.resultado||"—"}</td>`:""}</tr>`}).join("")}
+    <table><thead><tr><th>Nível</th><th>Tipo</th><th class="n">Preço</th><th class="n">vs fecho</th>${r?"<th>Toque (ET)</th><th>Resultado</th><th class='n'>MFE (σ)</th><th class='n'>MAE (σ)</th><th class='n'>Toques</th>":""}</tr></thead><tbody>
+    ${niveis.map(n=>{const x=byId[n.id]; return `<tr><td>${n.nome}</td><td><span class="tag ${n.tipo}">${tipoNome[n.tipo]}</span></td><td class="n">${fmt(n.preco)}</td><td class="n">${n.preco>=d.nq_fecho_anterior?"+":""}${fmt(n.preco-d.nq_fecho_anterior)}</td>${r?`<td>${x?.toque||"—"}</td><td class="${resClass(x?.resultado)}">${x?.resultado||"—"}${x&&x.exato===false?" <span class='tag'>próximo</span>":""}</td><td class="n">${x?.mfe!=null?fmt(x.mfe,2):"—"}</td><td class="n">${x?.mae!=null?fmt(x.mae,2):"—"}</td><td class="n">${x?.toques_distintos??"—"}</td>`:""}</tr>`}).join("")}
     </tbody></table>
-    <p class="note" style="margin-top:10px">Tolerância de confluência: ${fmt(d.tolerancia_pts)} pts. ${r?`Fade simulado: alvo ${fmt(r.alvo_pts)} pts, stop ${fmt(r.stop_pts)} pts.`:""} Rácio NQ/QQQ ${fmt(g.racio_nq_qqq,3)} · ${g.vencimentos} vencimentos no GEX.</p>`;
+    <p class="note" style="margin-top:10px">Tolerância de confluência: ${fmt(d.tolerancia_pts)} pts. ${r?`Fade simulado: alvo ${fmt(r.alvo_pts)} pts, stop ${fmt(r.stop_pts)} pts; toque próximo a ${fmt(r.toque_proximo_pts)} pts. MFE/MAE = quanto andou a favor/contra do fade depois do toque, em σ. HOD às ${r.hora_hod||"—"} ET, LOD às ${r.hora_lod||"—"} ET.`:""} Rácio NQ/QQQ ${fmt(g.racio_nq_qqq,3)} · ${g.vencimentos} vencimentos no GEX.</p>`;
   $("#dsel").onchange = e => renderHoje(e.target.value);
   drawLadder($("#ladder"), d, niveis);
   drawGex($("#gexc"), d);
@@ -196,10 +198,18 @@ async function renderForward(){
       ${Object.entries(f.contencao).map(([k,v])=>`<div class="card"><div class="k">Range RTH dentro de ±${k.replace(".",",")}σ</div><div class="v">${pct(v.range_dentro_pct)}</div><div class="s">fecho dentro: ${pct(v.fecho_dentro_pct)}</div></div>`).join("")}
     </div>
     <h3>O que acontece no toque</h3>
-    <table><thead><tr><th>Grupo</th><th class="n">Níveis</th><th class="n">Toques</th><th class="n">Reverteu</th><th class="n">Rompeu</th><th class="n">Indefinido</th><th class="n">Taxa de reversão</th></tr></thead><tbody>
-    ${t.map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.niveis}</td><td class="n">${v.toques}</td><td class="n res-reverteu">${v.reverteu}</td><td class="n res-rompeu">${v.rompeu}</td><td class="n">${v.indefinido}</td><td class="n"><b>${pct(v.taxa_reversao_pct)}</b></td></tr>`).join("")}
+    <table><thead><tr><th>Grupo</th><th class="n">Toques</th><th class="n">Reverteu</th><th class="n">Rompeu</th><th class="n">Indef.</th><th class="n">Taxa reversão</th><th class="n">MFE med.</th><th class="n">MAE med.</th><th class="n">Expectativa</th></tr></thead><tbody>
+    ${t.map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.toques}</td><td class="n res-reverteu">${v.reverteu??"—"}</td><td class="n res-rompeu">${v.rompeu??"—"}</td><td class="n">${v.indefinido??"—"}</td><td class="n"><b>${pct(v.taxa_reversao_pct)}</b></td><td class="n">${v.mfe_mediano!=null?fmt(v.mfe_mediano,2)+"σ":"—"}</td><td class="n">${v.mae_mediano!=null?fmt(v.mae_mediano,2)+"σ":"—"}</td><td class="n">${expR(v.exp_padrao_r)}</td></tr>`).join("")}
     </tbody></table>
-    <p class="note" style="margin-top:8px">"Reverteu" = andou 0,30σ a favor do fade antes de 0,15σ contra (≈2R). Com 2R, o ponto de equilíbrio é ~33% de reversões.</p>`+daysTable(days);
+    <p class="note" style="margin-top:8px">"Reverteu" = andou ${fmt(f.parametros.alvo,2)}σ a favor do fade antes de ${fmt(f.parametros.stop,2)}σ contra. Expectativa em R por trade com esse alvo/stop (saída no fecho se nenhum for atingido). Acima de 0 = ganha dinheiro antes de custos.</p>
+    <h3>Grelha alvo × stop</h3>
+    <div class="row" style="margin-bottom:8px"><select id="gsel">${t.filter(([k,v])=>v.grelha).map(([k])=>`<option>${k}</option>`).join("")}</select><span class="note" style="margin:0">Expectativa em R. Escolher a melhor célula aqui é otimizar no passado: só conta se continuar a funcionar nos meses seguintes.</span></div>
+    <div id="grid"></div>
+    <h3>Contexto (bandas, walls e zonas juntas)</h3>
+    <div class="grid2">${Object.entries(f.contexto||{}).map(([dim,bs])=>`<div><table><thead><tr><th>${dim}</th><th class="n">Toques</th><th class="n">Reversão</th><th class="n">Exp.</th><th class="n">MFE med.</th></tr></thead><tbody>
+      ${Object.entries(bs).map(([b,v])=>`<tr><td>${b}</td><td class="n">${v.toques}</td><td class="n">${pct(v.taxa_reversao_pct)}</td><td class="n">${expR(v.exp_padrao_r)}</td><td class="n">${v.mfe_mediano!=null?fmt(v.mfe_mediano,2)+"σ":"—"}</td></tr>`).join("")}
+    </tbody></table></div>`).join("")}</div>`+daysTable(days);
+  const gs=$("#gsel"); if(gs){ const draw=()=>drawGrid($("#grid"), f.por_tipo[gs.value]); gs.onchange=draw; draw(); }
 }
 function daysTable(days){
   days = days.filter(Boolean); if(!days.length) return "";
@@ -207,6 +217,34 @@ function daysTable(days){
   ${days.map(d=>{const r=d.resultado; const z=(r?.niveis||[]).filter(n=>n.tipo==="zona"&&n.resultado!=="sem toque");
     return `<tr><td>${d.data}${r?.parcial?" <span class='tag'>parcial</span>":""}</td><td class="n">${fmt(d.sigma_pts)}</td><td>${d.gex.regime}</td><td class="n">${r?fmt(r.range_em_sigma,2):"—"}</td><td>${r?(r.contencao["1"]?.range_dentro?"<span class='res-reverteu'>sim</span>":"<span class='res-rompeu'>não</span>"):"—"}</td><td class="n">${d.zonas.length}</td><td>${z.map(n=>`<span class="${resClass(n.resultado)}">${n.resultado}</span>`).join(", ")||"—"}</td></tr>`}).join("")}
   </tbody></table>`;
+}
+
+function expR(x){ if(x==null) return "—"; const c = x>0?"var(--good)":x<0?"var(--bad)":"var(--muted)"; return `<span style="color:${c}">${x>0?"+":""}${fmt(x,2)}R</span>`; }
+function drawGrid(el, v){
+  if(!v || !v.grelha){ el.innerHTML = `<div class="empty">Sem toques suficientes.</div>`; return; }
+  const stops=[...new Set(v.grelha.map(g=>g.stop))], alvos=[...new Set(v.grelha.map(g=>g.alvo))];
+  const cell=(s,a)=>v.grelha.find(g=>g.stop===s&&g.alvo===a);
+  el.innerHTML = `${v.toques<30?`<div class="warnbox">Só ${v.toques} toques neste grupo: a grelha ainda é ruído.</div>`:""}<table><thead><tr><th>Stop \\ Alvo</th>${alvos.map(a=>`<th class="n">${fmt(a,2)}σ</th>`).join("")}</tr></thead><tbody>
+  ${stops.map(s=>`<tr><td>${fmt(s,2)}σ</td>${alvos.map(a=>{const g=cell(s,a); return `<td class="n" title="WR ${g.wr_pct}%">${expR(g.exp_r)} <span style="color:var(--faint);font-size:11px">${fmt(g.wr_pct,0)}%</span></td>`}).join("")}</tr>`).join("")}
+  </tbody></table><p class="note" style="margin-top:6px">Cada célula: expectativa em R e win rate. Mais alvo = menos WR mas ganhos maiores.</p>`;
+}
+
+/* ---------------- Exaustão ---------------- */
+async function renderExaustao(){
+  const el=$("#exaustao"); const e=await getJSON("data/exaustao.json");
+  if(!e){ el.innerHTML=`<h2>Exaustão da range</h2><div class="empty">Ainda não foi calculada. Corre <code>backtest</code> em Actions.</div>`; return; }
+  el.innerHTML=`<h2>Exaustão da range</h2>
+  <p class="note">Nasdaq-100 em barras de 1h, ${e.inicio} → ${e.fim} (${e.dias} dias). Pergunta: <b>a esta hora, com o dia já com esta range, qual a probabilidade de o HOD (ou o LOD) já estar feito?</b> σ = VXN do fecho anterior.</p>
+  <div class="row" style="margin-bottom:10px"><select id="xsel"><option value="hod_pct">HOD já feito</option><option value="lod_pct">LOD já feito</option><option value="ambos_pct">HOD e LOD já feitos</option><option value="ext_mediana">Extensão que ainda falta (mediana, σ)</option></select></div>
+  <div id="xtab"></div>
+  <p class="note" style="margin-top:8px">Como ler: às 12:30 ET, se o dia já fez 1–1,25σ de range e a célula diz 70%, então em 70% desses dias a máxima feita até ali foi a máxima do dia. Células com menos de 10 dias aparecem a cinzento. Hora de Lisboa = ET + 5h (ET + 4h durante umas semanas em março e novembro). Granularidade de 1h: não diz o minuto exato.</p>`;
+  const draw=()=>{ const key=$("#xsel").value, isExt=key==="ext_mediana";
+    const vals=e.tabela.flatMap(r=>r.celulas.map(c=>c[key])).filter(v=>v!=null); const mx=Math.max(...vals,1e-9);
+    $("#xtab").innerHTML=`<table><thead><tr><th>Hora (ET)</th>${e.buckets.map(b=>`<th class="n">Range ${b}</th>`).join("")}</tr></thead><tbody>
+    ${e.tabela.map(r=>`<tr><td>${r.hora}</td>${r.celulas.map(c=>{const v=c[key]; if(v==null) return `<td class="n" style="color:var(--faint)">—</td>`;
+      const lowN=c.n<10, a=isExt?v/mx:v/100; return `<td class="n" title="${c.n} dias" style="background:rgba(139,123,255,${lowN?0.04:(0.08+0.55*a).toFixed(2)});color:${lowN?"var(--faint)":"var(--text)"}">${isExt?fmt(v,2)+"σ":fmt(v,0)+"%"} <span style="color:var(--faint);font-size:10px">n${c.n}</span></td>`}).join("")}</tr>`).join("")}
+    </tbody></table>`; };
+  $("#xsel").onchange=draw; draw();
 }
 
 /* ---------------- Backtest ---------------- */
@@ -247,13 +285,16 @@ function renderComo(){
   <p class="body"><b>GEX.</b> Para cada strike do QQQ (vencimentos até 35 dias): gamma × open interest × 100 × preço² × 1%. Calls contam positivo, puts negativo (assume dealers comprados em calls e vendidos em puts). Call wall = strike com mais gamma de calls; put wall = strike com mais gamma de puts; gamma flip = preço onde o GEX total muda de sinal. Tudo é convertido para NQ pelo rácio NQ/QQQ.</p>
   <p class="body"><b>Confluência.</b> Quando uma banda e uma wall ficam a menos de 0,15σ uma da outra, nasce uma zona.</p>
   <p class="body"><b>Forward test.</b> Depois do fecho, para cada nível vê-se se o preço tocou e, a partir daí, se andou 0,30σ a favor de um fade antes de 0,15σ contra (barras de 5 minutos, sessão RTH 9:30–16:00 ET). Se as duas coisas acontecem na mesma barra conta como "rompeu".</p>
+  <p class="body"><b>MFE / MAE.</b> Depois do primeiro toque, quanto o preço andou a favor (MFE) e contra (MAE) de um fade, em σ. A grelha alvo × stop usa isto para calcular a expectativa de várias combinações. Um "toque próximo" conta quando o preço chega a menos de 0,05σ (mínimo 8 pts) do nível.</p>
+  <p class="body"><b>Contexto.</b> Cada toque fica etiquetado com o regime de gamma, a hora, a range que o dia já tinha feito, o gap na abertura e se era dia de evento (datas em <code>docs/data/eventos.txt</code>, que preenches tu).</p>
+  <p class="body"><b>Exaustão.</b> Probabilidade de o HOD/LOD já estar feito em função da hora e da range já percorrida, com 2 anos de barras de 1h do Nasdaq-100.</p>
   <p class="body"><b>Limitações.</b> Dados do Yahoo (gratuitos, não oficiais). O open interest é do fecho anterior. O GEX é uma estimativa do posicionamento dos dealers, não uma medição.</p>
   <p class="body" style="color:var(--muted)">Ferramenta de estudo: não é aconselhamento financeiro.</p>`;
 }
 
 (async()=>{
   INDEX = (await getJSON("data/index.json")) || [];
-  renderHoje(); renderForward(); renderBacktest(); renderComo();
+  renderHoje(); renderForward(); renderBacktest(); renderExaustao(); renderComo();
 })();
 </script>
 </body>

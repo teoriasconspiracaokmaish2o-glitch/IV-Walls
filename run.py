@@ -1,7 +1,8 @@
 """Uso:
   python run.py levels    [--date AAAA-MM-DD]   níveis do dia (antes da abertura)
   python run.py evaluate  [--date AAAA-MM-DD]   resultado do dia (depois do fecho; antes disso fica parcial)
-  python run.py backtest                        backtest histórico das bandas de IV
+  python run.py evaluate --date all             reavalia todos os dias dos últimos ~60 dias
+  python run.py backtest                        backtest das bandas + estatística de exaustão
   python run.py rebuild                         recalcula o resumo do forward test
 Com FAKE=1 usa dados simulados.
 """
@@ -42,6 +43,20 @@ def main() -> int:
     ap.add_argument("task", choices=["levels", "evaluate", "backtest", "rebuild"])
     ap.add_argument("--date")
     a = ap.parse_args()
+    if a.task == "evaluate" and a.date == "all":
+        from engine.evaluate import evaluate
+        lim = datetime.now(C.ET).date() - timedelta(days=58)
+        for p in sorted(DAYS.glob("*.json")):
+            day = json.loads(p.read_text())
+            if date.fromisoformat(day["data"]) < lim:
+                continue
+            res = evaluate(day)
+            if res:
+                day["resultado"] = res
+                write(p, day)
+                print(f"Reavaliado {day['data']}")
+        rebuild()
+        return 0
     d = date.fromisoformat(a.date) if a.date else session_date()
 
     if a.task == "levels":
@@ -68,9 +83,18 @@ def main() -> int:
         write(p, day)
         print(f"Avaliado {d}: HOD {res['hod']} LOD {res['lod']} parcial={res['parcial']}")
     elif a.task == "backtest":
-        from engine.backtest import run
-        write(DATA / "backtest.json", run())
-        print("Backtest actualizado.")
+        from engine import backtest, exhaustion
+        ok = True
+        for name, mod, out in (("Backtest", backtest, "backtest.json"), ("Exaustão", exhaustion, "exaustao.json")):
+            try:
+                write(DATA / out, mod.run())
+                print(f"{name} actualizado.")
+            except Exception as e:
+                ok = False
+                print(f"ERRO em {name}: {e!r}")
+        if not ok:
+            rebuild()
+            return 1
     rebuild()
     return 0
 

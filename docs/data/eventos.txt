@@ -1,0 +1,3 @@
+# Datas de eventos macro (CPI, FOMC, NFP...), uma por linha, AAAA-MM-DD.
+# Exemplo:
+# 2026-12-16
