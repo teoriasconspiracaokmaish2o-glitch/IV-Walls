@@ -13,19 +13,11 @@
  "por_tipo": {
   "Bandas ±1σ": {
    "niveis": 2,
-   "toques": 0,
-   "reverteu": 0,
-   "rompeu": 0,
-   "indefinido": 0,
-   "taxa_reversao_pct": null
+   "toques": 0
   },
   "Bandas ±1,5σ": {
    "niveis": 2,
-   "toques": 0,
-   "reverteu": 0,
-   "rompeu": 0,
-   "indefinido": 0,
-   "taxa_reversao_pct": null
+   "toques": 0
   },
   "Call/put walls": {
    "niveis": 2,
@@ -33,23 +25,347 @@
    "reverteu": 1,
    "rompeu": 0,
    "indefinido": 1,
-   "taxa_reversao_pct": 50.0
+   "taxa_reversao_pct": 50.0,
+   "mfe_mediano": 0.46,
+   "mae_mediano": 0.12,
+   "exp_padrao_r": 0.6,
+   "grelha": [
+    {
+     "stop": 0.1,
+     "alvo": 0.15,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.025,
+     "exp_r": 0.25
+    },
+    {
+     "stop": 0.1,
+     "alvo": 0.25,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.075,
+     "exp_r": 0.75
+    },
+    {
+     "stop": 0.1,
+     "alvo": 0.3,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.1,
+     "exp_r": 1.0
+    },
+    {
+     "stop": 0.1,
+     "alvo": 0.5,
+     "wr_pct": 0.0,
+     "exp_sigma": -0.1,
+     "exp_r": -1.0
+    },
+    {
+     "stop": 0.1,
+     "alvo": 0.75,
+     "wr_pct": 0.0,
+     "exp_sigma": -0.1,
+     "exp_r": -1.0
+    },
+    {
+     "stop": 0.15,
+     "alvo": 0.15,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.015,
+     "exp_r": 0.1
+    },
+    {
+     "stop": 0.15,
+     "alvo": 0.25,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.065,
+     "exp_r": 0.43
+    },
+    {
+     "stop": 0.15,
+     "alvo": 0.3,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.09,
+     "exp_r": 0.6
+    },
+    {
+     "stop": 0.15,
+     "alvo": 0.5,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.19,
+     "exp_r": 1.27
+    },
+    {
+     "stop": 0.15,
+     "alvo": 0.75,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.315,
+     "exp_r": 2.1
+    },
+    {
+     "stop": 0.2,
+     "alvo": 0.15,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.015,
+     "exp_r": 0.07
+    },
+    {
+     "stop": 0.2,
+     "alvo": 0.25,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.065,
+     "exp_r": 0.33
+    },
+    {
+     "stop": 0.2,
+     "alvo": 0.3,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.09,
+     "exp_r": 0.45
+    },
+    {
+     "stop": 0.2,
+     "alvo": 0.5,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.19,
+     "exp_r": 0.95
+    },
+    {
+     "stop": 0.2,
+     "alvo": 0.75,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.315,
+     "exp_r": 1.57
+    },
+    {
+     "stop": 0.3,
+     "alvo": 0.15,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.015,
+     "exp_r": 0.05
+    },
+    {
+     "stop": 0.3,
+     "alvo": 0.25,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.065,
+     "exp_r": 0.22
+    },
+    {
+     "stop": 0.3,
+     "alvo": 0.3,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.09,
+     "exp_r": 0.3
+    },
+    {
+     "stop": 0.3,
+     "alvo": 0.5,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.19,
+     "exp_r": 0.63
+    },
+    {
+     "stop": 0.3,
+     "alvo": 0.75,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.315,
+     "exp_r": 1.05
+    }
+   ],
+   "melhor": {
+    "stop": 0.15,
+    "alvo": 0.75,
+    "wr_pct": 50.0,
+    "exp_sigma": 0.315,
+    "exp_r": 2.1
+   }
   },
   "Gamma flip": {
    "niveis": 1,
-   "toques": 0,
-   "reverteu": 0,
-   "rompeu": 0,
-   "indefinido": 0,
-   "taxa_reversao_pct": null
+   "toques": 0
   },
   "Zonas de confluência": {
    "niveis": 0,
-   "toques": 0,
-   "reverteu": 0,
-   "rompeu": 0,
-   "indefinido": 0,
-   "taxa_reversao_pct": null
+   "toques": 0
   }
+ },
+ "contexto": {
+  "Regime de gamma": {
+   "Gamma negativo": {
+    "niveis": 6,
+    "toques": 2,
+    "reverteu": 1,
+    "rompeu": 0,
+    "indefinido": 1,
+    "taxa_reversao_pct": 50.0,
+    "mfe_mediano": 0.46,
+    "mae_mediano": 0.12,
+    "exp_padrao_r": 0.6,
+    "melhor": {
+     "stop": 0.15,
+     "alvo": 0.75,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.315,
+     "exp_r": 2.1
+    }
+   }
+  },
+  "Hora do 1.º toque (ET)": {
+   "09:30–10:30": {
+    "niveis": 1,
+    "toques": 1,
+    "reverteu": 1,
+    "rompeu": 0,
+    "indefinido": 0,
+    "taxa_reversao_pct": 100.0,
+    "mfe_mediano": 0.92,
+    "mae_mediano": 0.11,
+    "exp_padrao_r": 2.0,
+    "melhor": {
+     "stop": 0.15,
+     "alvo": 0.75,
+     "wr_pct": 100.0,
+     "exp_sigma": 0.75,
+     "exp_r": 5.0
+    }
+   },
+   "14:00–16:00": {
+    "niveis": 1,
+    "toques": 1,
+    "reverteu": 0,
+    "rompeu": 0,
+    "indefinido": 1,
+    "taxa_reversao_pct": 0.0,
+    "mfe_mediano": 0.0,
+    "mae_mediano": 0.12,
+    "exp_padrao_r": -0.8,
+    "melhor": {
+     "stop": 0.3,
+     "alvo": 0.15,
+     "wr_pct": 0.0,
+     "exp_sigma": -0.12,
+     "exp_r": -0.4
+    }
+   }
+  },
+  "Range do dia no toque": {
+   "0,5–1σ": {
+    "niveis": 1,
+    "toques": 1,
+    "reverteu": 1,
+    "rompeu": 0,
+    "indefinido": 0,
+    "taxa_reversao_pct": 100.0,
+    "mfe_mediano": 0.92,
+    "mae_mediano": 0.11,
+    "exp_padrao_r": 2.0,
+    "melhor": {
+     "stop": 0.15,
+     "alvo": 0.75,
+     "wr_pct": 100.0,
+     "exp_sigma": 0.75,
+     "exp_r": 5.0
+    }
+   },
+   ">1σ": {
+    "niveis": 1,
+    "toques": 1,
+    "reverteu": 0,
+    "rompeu": 0,
+    "indefinido": 1,
+    "taxa_reversao_pct": 0.0,
+    "mfe_mediano": 0.0,
+    "mae_mediano": 0.12,
+    "exp_padrao_r": -0.8,
+    "melhor": {
+     "stop": 0.3,
+     "alvo": 0.15,
+     "wr_pct": 0.0,
+     "exp_sigma": -0.12,
+     "exp_r": -0.4
+    }
+   }
+  },
+  "Gap na abertura": {
+   "gap <0,25σ": {
+    "niveis": 6,
+    "toques": 2,
+    "reverteu": 1,
+    "rompeu": 0,
+    "indefinido": 1,
+    "taxa_reversao_pct": 50.0,
+    "mfe_mediano": 0.46,
+    "mae_mediano": 0.12,
+    "exp_padrao_r": 0.6,
+    "melhor": {
+     "stop": 0.15,
+     "alvo": 0.75,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.315,
+     "exp_r": 2.1
+    }
+   }
+  },
+  "Toque exato vs próximo": {
+   "Exato": {
+    "niveis": 1,
+    "toques": 1,
+    "reverteu": 0,
+    "rompeu": 0,
+    "indefinido": 1,
+    "taxa_reversao_pct": 0.0,
+    "mfe_mediano": 0.0,
+    "mae_mediano": 0.12,
+    "exp_padrao_r": -0.8,
+    "melhor": {
+     "stop": 0.3,
+     "alvo": 0.15,
+     "wr_pct": 0.0,
+     "exp_sigma": -0.12,
+     "exp_r": -0.4
+    }
+   },
+   "Só próximo": {
+    "niveis": 1,
+    "toques": 1,
+    "reverteu": 1,
+    "rompeu": 0,
+    "indefinido": 0,
+    "taxa_reversao_pct": 100.0,
+    "mfe_mediano": 0.92,
+    "mae_mediano": 0.11,
+    "exp_padrao_r": 2.0,
+    "melhor": {
+     "stop": 0.15,
+     "alvo": 0.75,
+     "wr_pct": 100.0,
+     "exp_sigma": 0.75,
+     "exp_r": 5.0
+    }
+   }
+  },
+  "Eventos": {
+   "Dia normal": {
+    "niveis": 6,
+    "toques": 2,
+    "reverteu": 1,
+    "rompeu": 0,
+    "indefinido": 1,
+    "taxa_reversao_pct": 50.0,
+    "mfe_mediano": 0.46,
+    "mae_mediano": 0.12,
+    "exp_padrao_r": 0.6,
+    "melhor": {
+     "stop": 0.15,
+     "alvo": 0.75,
+     "wr_pct": 50.0,
+     "exp_sigma": 0.315,
+     "exp_r": 2.1
+    }
+   }
+  }
+ },
+ "parametros": {
+  "alvo": 0.3,
+  "stop": 0.15
  }
 }
