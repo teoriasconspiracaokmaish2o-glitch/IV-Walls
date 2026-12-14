@@ -482,5 +482,91 @@
    "lado": null
   }
  ],
- "resultado": null
+ "resultado": {
+  "parcial": false,
+  "atualizado_em": "2026-12-14T17:47-05:00",
+  "abertura_rth": 26364.25,
+  "hod": 26770.5,
+  "lod": 26236.75,
+  "fecho_rth": 26238.5,
+  "range_pts": 533.8,
+  "range_em_sigma": 1.04,
+  "alvo_pts": 154.3,
+  "stop_pts": 77.2,
+  "contencao": {
+   "1": {
+    "range_dentro": true,
+    "fecho_dentro": true
+   },
+   "1.5": {
+    "range_dentro": true,
+    "fecho_dentro": true
+   }
+  },
+  "niveis": [
+   {
+    "id": "up_1.0",
+    "nome": "+1σ",
+    "preco": 26836.9,
+    "tipo": "banda",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "dn_1.0",
+    "nome": "-1σ",
+    "preco": 25808.1,
+    "tipo": "banda",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "up_1.5",
+    "nome": "+1,5σ",
+    "preco": 27094.0,
+    "tipo": "banda",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "dn_1.5",
+    "nome": "-1,5σ",
+    "preco": 25551.0,
+    "tipo": "banda",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "call_wall",
+    "nome": "Call wall",
+    "preco": 26710.0,
+    "tipo": "wall",
+    "lado": "cima",
+    "toque": "09:45",
+    "resultado": "reverteu"
+   },
+   {
+    "id": "put_wall",
+    "nome": "Put wall",
+    "preco": 26299.1,
+    "tipo": "wall",
+    "lado": "baixo",
+    "toque": "15:55",
+    "resultado": "indefinido"
+   },
+   {
+    "id": "flip",
+    "nome": "Gamma flip",
+    "preco": 26893.9,
+    "tipo": "flip",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   }
+  ]
+ }
 }

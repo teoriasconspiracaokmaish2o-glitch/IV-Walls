@@ -1,9 +1,18 @@
 {
- "dias": 0,
- "contencao": {},
+ "dias": 1,
+ "contencao": {
+  "1": {
+   "range_dentro_pct": 100.0,
+   "fecho_dentro_pct": 100.0
+  },
+  "1.5": {
+   "range_dentro_pct": 100.0,
+   "fecho_dentro_pct": 100.0
+  }
+ },
  "por_tipo": {
   "Bandas ±1σ": {
-   "niveis": 0,
+   "niveis": 2,
    "toques": 0,
    "reverteu": 0,
    "rompeu": 0,
@@ -11,7 +20,7 @@
    "taxa_reversao_pct": null
   },
   "Bandas ±1,5σ": {
-   "niveis": 0,
+   "niveis": 2,
    "toques": 0,
    "reverteu": 0,
    "rompeu": 0,
@@ -19,15 +28,15 @@
    "taxa_reversao_pct": null
   },
   "Call/put walls": {
-   "niveis": 0,
-   "toques": 0,
-   "reverteu": 0,
+   "niveis": 2,
+   "toques": 2,
+   "reverteu": 1,
    "rompeu": 0,
-   "indefinido": 0,
-   "taxa_reversao_pct": null
+   "indefinido": 1,
+   "taxa_reversao_pct": 50.0
   },
   "Gamma flip": {
-   "niveis": 0,
+   "niveis": 1,
    "toques": 0,
    "reverteu": 0,
    "rompeu": 0,
