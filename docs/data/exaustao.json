@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-14T18:14-05:00",
- "dias": 728,
- "inicio": "2024-01-18",
- "fim": "2026-12-14",
+ "gerado_em": "2026-12-20T05:28-05:00",
+ "dias": 730,
+ "inicio": "2024-01-24",
+ "fim": "2026-12-18",
  "buckets": [
   "<0,5σ",
   "0,5–0,75σ",
@@ -13,30 +13,30 @@
  "tabela": [
   {
    "hora": "10:30",
-   "n": 718,
+   "n": 721,
    "celulas": [
     {
      "bucket": "<0,5σ",
-     "n": 372,
-     "hod_pct": 30.6,
-     "lod_pct": 43.5,
+     "n": 371,
+     "hod_pct": 30.2,
+     "lod_pct": 43.4,
      "ambos_pct": 0.8,
      "ext_mediana": 0.32
     },
     {
      "bucket": "0,5–0,75σ",
-     "n": 221,
-     "hod_pct": 39.4,
-     "lod_pct": 49.8,
-     "ambos_pct": 3.2,
+     "n": 224,
+     "hod_pct": 39.7,
+     "lod_pct": 49.6,
+     "ambos_pct": 3.1,
      "ext_mediana": 0.36
     },
     {
      "bucket": "0,75–1σ",
-     "n": 82,
-     "hod_pct": 43.9,
-     "lod_pct": 54.9,
-     "ambos_pct": 8.5,
+     "n": 83,
+     "hod_pct": 43.4,
+     "lod_pct": 55.4,
+     "ambos_pct": 8.4,
      "ext_mediana": 0.34
     },
     {
@@ -59,30 +59,30 @@
   },
   {
    "hora": "11:30",
-   "n": 718,
+   "n": 721,
    "celulas": [
     {
      "bucket": "<0,5σ",
-     "n": 215,
-     "hod_pct": 35.3,
-     "lod_pct": 54.4,
+     "n": 213,
+     "hod_pct": 35.7,
+     "lod_pct": 54.5,
      "ambos_pct": 5.6,
-     "ext_mediana": 0.22
+     "ext_mediana": 0.21
     },
     {
      "bucket": "0,5–0,75σ",
-     "n": 265,
-     "hod_pct": 44.2,
-     "lod_pct": 63.0,
-     "ambos_pct": 15.1,
+     "n": 268,
+     "hod_pct": 44.0,
+     "lod_pct": 63.1,
+     "ambos_pct": 14.9,
      "ext_mediana": 0.19
     },
     {
      "bucket": "0,75–1σ",
-     "n": 139,
-     "hod_pct": 56.8,
-     "lod_pct": 57.6,
-     "ambos_pct": 18.7,
+     "n": 141,
+     "hod_pct": 56.0,
+     "lod_pct": 58.2,
+     "ambos_pct": 18.4,
      "ext_mediana": 0.22
     },
     {
@@ -105,22 +105,22 @@
   },
   {
    "hora": "12:30",
-   "n": 718,
+   "n": 721,
    "celulas": [
     {
      "bucket": "<0,5σ",
-     "n": 158,
-     "hod_pct": 50.6,
-     "lod_pct": 56.3,
-     "ambos_pct": 13.9,
+     "n": 157,
+     "hod_pct": 51.0,
+     "lod_pct": 56.1,
+     "ambos_pct": 14.0,
      "ext_mediana": 0.12
     },
     {
      "bucket": "0,5–0,75σ",
-     "n": 261,
-     "hod_pct": 51.0,
-     "lod_pct": 72.0,
-     "ambos_pct": 26.4,
+     "n": 263,
+     "hod_pct": 51.3,
+     "lod_pct": 72.2,
+     "ambos_pct": 26.6,
      "ext_mediana": 0.12
     },
     {
@@ -133,10 +133,10 @@
     },
     {
      "bucket": "1–1,25σ",
-     "n": 81,
-     "hod_pct": 66.7,
-     "lod_pct": 59.3,
-     "ambos_pct": 27.2,
+     "n": 83,
+     "hod_pct": 65.1,
+     "lod_pct": 60.2,
+     "ambos_pct": 26.5,
      "ext_mediana": 0.13
     },
     {
@@ -151,38 +151,38 @@
   },
   {
    "hora": "13:30",
-   "n": 718,
+   "n": 721,
    "celulas": [
     {
      "bucket": "<0,5σ",
-     "n": 124,
-     "hod_pct": 56.5,
-     "lod_pct": 63.7,
-     "ambos_pct": 25.0,
+     "n": 123,
+     "hod_pct": 56.9,
+     "lod_pct": 63.4,
+     "ambos_pct": 25.2,
      "ext_mediana": 0.09
     },
     {
      "bucket": "0,5–0,75σ",
-     "n": 237,
-     "hod_pct": 62.0,
-     "lod_pct": 75.1,
-     "ambos_pct": 39.7,
+     "n": 241,
+     "hod_pct": 61.8,
+     "lod_pct": 74.7,
+     "ambos_pct": 39.0,
      "ext_mediana": 0.03
     },
     {
      "bucket": "0,75–1σ",
-     "n": 172,
-     "hod_pct": 58.1,
-     "lod_pct": 84.9,
-     "ambos_pct": 43.0,
+     "n": 170,
+     "hod_pct": 58.8,
+     "lod_pct": 84.7,
+     "ambos_pct": 43.5,
      "ext_mediana": 0.03
     },
     {
      "bucket": "1–1,25σ",
-     "n": 98,
-     "hod_pct": 68.4,
-     "lod_pct": 66.3,
-     "ambos_pct": 36.7,
+     "n": 100,
+     "hod_pct": 67.0,
+     "lod_pct": 67.0,
+     "ambos_pct": 36.0,
      "ext_mediana": 0.05
     },
     {
@@ -197,53 +197,53 @@
   },
   {
    "hora": "14:30",
-   "n": 718,
+   "n": 721,
    "celulas": [
     {
      "bucket": "<0,5σ",
-     "n": 88,
-     "hod_pct": 65.9,
-     "lod_pct": 72.7,
-     "ambos_pct": 43.2,
+     "n": 87,
+     "hod_pct": 66.7,
+     "lod_pct": 72.4,
+     "ambos_pct": 43.7,
      "ext_mediana": 0.03
     },
     {
      "bucket": "0,5–0,75σ",
-     "n": 225,
+     "n": 228,
      "hod_pct": 69.3,
-     "lod_pct": 83.1,
-     "ambos_pct": 53.8,
+     "lod_pct": 82.5,
+     "ambos_pct": 53.1,
      "ext_mediana": 0.0
     },
     {
      "bucket": "0,75–1σ",
-     "n": 182,
-     "hod_pct": 71.4,
-     "lod_pct": 85.2,
-     "ambos_pct": 56.6,
+     "n": 181,
+     "hod_pct": 71.8,
+     "lod_pct": 85.1,
+     "ambos_pct": 56.9,
      "ext_mediana": 0.0
     },
     {
      "bucket": "1–1,25σ",
-     "n": 115,
-     "hod_pct": 67.0,
-     "lod_pct": 76.5,
-     "ambos_pct": 44.3,
+     "n": 118,
+     "hod_pct": 65.3,
+     "lod_pct": 77.1,
+     "ambos_pct": 43.2,
      "ext_mediana": 0.02
     },
     {
      "bucket": ">1,25σ",
-     "n": 108,
-     "hod_pct": 84.3,
-     "lod_pct": 66.7,
-     "ambos_pct": 50.9,
+     "n": 107,
+     "hod_pct": 85.0,
+     "lod_pct": 66.4,
+     "ambos_pct": 51.4,
      "ext_mediana": 0.0
     }
    ]
   },
   {
    "hora": "15:30",
-   "n": 718,
+   "n": 721,
    "celulas": [
     {
      "bucket": "<0,5σ",
@@ -255,26 +255,26 @@
     },
     {
      "bucket": "0,5–0,75σ",
-     "n": 207,
-     "hod_pct": 83.6,
-     "lod_pct": 89.4,
-     "ambos_pct": 72.9,
+     "n": 209,
+     "hod_pct": 84.2,
+     "lod_pct": 88.5,
+     "ambos_pct": 72.7,
      "ext_mediana": 0.0
     },
     {
      "bucket": "0,75–1σ",
-     "n": 189,
-     "hod_pct": 79.9,
+     "n": 188,
+     "hod_pct": 80.3,
      "lod_pct": 91.0,
-     "ambos_pct": 70.9,
+     "ambos_pct": 71.3,
      "ext_mediana": 0.0
     },
     {
      "bucket": "1–1,25σ",
-     "n": 117,
-     "hod_pct": 83.8,
-     "lod_pct": 88.0,
-     "ambos_pct": 71.8,
+     "n": 119,
+     "hod_pct": 83.2,
+     "lod_pct": 88.2,
+     "ambos_pct": 71.4,
      "ext_mediana": 0.0
     },
     {
