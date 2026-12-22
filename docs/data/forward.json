@@ -1,26 +1,26 @@
 {
- "dias": 6,
+ "dias": 7,
  "dias_excluidos": [],
  "contencao": {
   "1": {
-   "range_dentro_pct": 66.7,
-   "fecho_dentro_pct": 83.3
+   "range_dentro_pct": 57.1,
+   "fecho_dentro_pct": 85.7
   },
   "1.5": {
-   "range_dentro_pct": 83.3,
-   "fecho_dentro_pct": 83.3
+   "range_dentro_pct": 71.4,
+   "fecho_dentro_pct": 85.7
   }
  },
  "por_tipo": {
   "Bandas ±1σ": {
-   "niveis": 12,
-   "toques": 2,
+   "niveis": 14,
+   "toques": 3,
    "reverteu": 0,
-   "rompeu": 2,
+   "rompeu": 3,
    "indefinido": 0,
    "taxa_reversao_pct": 0.0,
-   "mfe_mediano": 0.03,
-   "mae_mediano": 0.8,
+   "mfe_mediano": 0.06,
+   "mae_mediano": 0.51,
    "exp_padrao_r": -1.0,
    "grelha": [
     {
@@ -131,209 +131,209 @@
     {
      "stop": 0.3,
      "alvo": 0.15,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.141,
-     "exp_r": -0.47
+     "wr_pct": 33.3,
+     "exp_sigma": -0.044,
+     "exp_r": -0.15
     },
     {
      "stop": 0.3,
      "alvo": 0.25,
      "wr_pct": 0.0,
-     "exp_sigma": -0.141,
-     "exp_r": -0.47
+     "exp_sigma": -0.194,
+     "exp_r": -0.65
     },
     {
      "stop": 0.3,
      "alvo": 0.3,
      "wr_pct": 0.0,
-     "exp_sigma": -0.141,
-     "exp_r": -0.47
+     "exp_sigma": -0.194,
+     "exp_r": -0.65
     },
     {
      "stop": 0.3,
      "alvo": 0.5,
      "wr_pct": 0.0,
-     "exp_sigma": -0.141,
-     "exp_r": -0.47
+     "exp_sigma": -0.194,
+     "exp_r": -0.65
     },
     {
      "stop": 0.3,
      "alvo": 0.75,
      "wr_pct": 0.0,
-     "exp_sigma": -0.141,
-     "exp_r": -0.47
+     "exp_sigma": -0.194,
+     "exp_r": -0.65
     }
    ],
    "melhor": {
     "stop": 0.3,
     "alvo": 0.15,
-    "wr_pct": 0.0,
-    "exp_sigma": -0.141,
-    "exp_r": -0.47
+    "wr_pct": 33.3,
+    "exp_sigma": -0.044,
+    "exp_r": -0.15
    }
   },
   "Bandas ±1,5σ": {
-   "niveis": 12,
-   "toques": 1,
-   "reverteu": 0,
+   "niveis": 14,
+   "toques": 2,
+   "reverteu": 1,
    "rompeu": 1,
    "indefinido": 0,
-   "taxa_reversao_pct": 0.0,
-   "mfe_mediano": 0.09,
-   "mae_mediano": 0.85,
-   "exp_padrao_r": -1.0,
+   "taxa_reversao_pct": 50.0,
+   "mfe_mediano": 0.38,
+   "mae_mediano": 0.43,
+   "exp_padrao_r": 0.5,
    "grelha": [
     {
      "stop": 0.1,
      "alvo": 0.15,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.1,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.025,
+     "exp_r": 0.25
     },
     {
      "stop": 0.1,
      "alvo": 0.25,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.1,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.075,
+     "exp_r": 0.75
     },
     {
      "stop": 0.1,
      "alvo": 0.3,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.1,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.1,
+     "exp_r": 1.0
     },
     {
      "stop": 0.1,
      "alvo": 0.5,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.1,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.2,
+     "exp_r": 2.0
     },
     {
      "stop": 0.1,
      "alvo": 0.75,
      "wr_pct": 0.0,
-     "exp_sigma": -0.1,
-     "exp_r": -1.0
+     "exp_sigma": 0.251,
+     "exp_r": 2.51
     },
     {
      "stop": 0.15,
      "alvo": 0.15,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.15,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.0,
+     "exp_r": 0.0
     },
     {
      "stop": 0.15,
      "alvo": 0.25,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.15,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.05,
+     "exp_r": 0.33
     },
     {
      "stop": 0.15,
      "alvo": 0.3,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.15,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.075,
+     "exp_r": 0.5
     },
     {
      "stop": 0.15,
      "alvo": 0.5,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.15,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.175,
+     "exp_r": 1.17
     },
     {
      "stop": 0.15,
      "alvo": 0.75,
      "wr_pct": 0.0,
-     "exp_sigma": -0.15,
-     "exp_r": -1.0
+     "exp_sigma": 0.226,
+     "exp_r": 1.51
     },
     {
      "stop": 0.2,
      "alvo": 0.15,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.2,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": -0.025,
+     "exp_r": -0.13
     },
     {
      "stop": 0.2,
      "alvo": 0.25,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.2,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.025,
+     "exp_r": 0.12
     },
     {
      "stop": 0.2,
      "alvo": 0.3,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.2,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.05,
+     "exp_r": 0.25
     },
     {
      "stop": 0.2,
      "alvo": 0.5,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.2,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.15,
+     "exp_r": 0.75
     },
     {
      "stop": 0.2,
      "alvo": 0.75,
      "wr_pct": 0.0,
-     "exp_sigma": -0.2,
-     "exp_r": -1.0
+     "exp_sigma": 0.201,
+     "exp_r": 1.0
     },
     {
      "stop": 0.3,
      "alvo": 0.15,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.3,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": -0.075,
+     "exp_r": -0.25
     },
     {
      "stop": 0.3,
      "alvo": 0.25,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.3,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": -0.025,
+     "exp_r": -0.08
     },
     {
      "stop": 0.3,
      "alvo": 0.3,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.3,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.0,
+     "exp_r": 0.0
     },
     {
      "stop": 0.3,
      "alvo": 0.5,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.3,
-     "exp_r": -1.0
+     "wr_pct": 50.0,
+     "exp_sigma": 0.1,
+     "exp_r": 0.33
     },
     {
      "stop": 0.3,
      "alvo": 0.75,
      "wr_pct": 0.0,
-     "exp_sigma": -0.3,
-     "exp_r": -1.0
+     "exp_sigma": 0.151,
+     "exp_r": 0.5
     }
    ],
    "melhor": {
     "stop": 0.1,
-    "alvo": 0.15,
+    "alvo": 0.75,
     "wr_pct": 0.0,
-    "exp_sigma": -0.1,
-    "exp_r": -1.0
+    "exp_sigma": 0.251,
+    "exp_r": 2.51
    }
   },
   "Call/put walls": {
-   "niveis": 12,
+   "niveis": 14,
    "toques": 7,
    "reverteu": 3,
    "rompeu": 4,
@@ -493,7 +493,7 @@
    }
   },
   "Gamma flip": {
-   "niveis": 6,
+   "niveis": 7,
    "toques": 3,
    "reverteu": 3,
    "rompeu": 0,
@@ -678,41 +678,41 @@
     }
    },
    "Gamma positivo": {
-    "niveis": 12,
-    "toques": 4,
-    "reverteu": 1,
-    "rompeu": 3,
+    "niveis": 18,
+    "toques": 6,
+    "reverteu": 2,
+    "rompeu": 4,
     "indefinido": 0,
-    "taxa_reversao_pct": 25.0,
+    "taxa_reversao_pct": 33.3,
     "mfe_mediano": 0.2,
-    "mae_mediano": 0.64,
-    "exp_padrao_r": -0.25,
+    "mae_mediano": 0.55,
+    "exp_padrao_r": 0.0,
     "melhor": {
      "stop": 0.1,
-     "alvo": 0.5,
+     "alvo": 0.75,
      "wr_pct": 0.0,
-     "exp_sigma": 0.03,
-     "exp_r": 0.3
+     "exp_sigma": 0.103,
+     "exp_r": 1.03
     }
    }
   },
   "Hora do 1.º toque (ET)": {
    "09:30–10:30": {
-    "niveis": 8,
-    "toques": 8,
+    "niveis": 9,
+    "toques": 9,
     "reverteu": 3,
-    "rompeu": 5,
+    "rompeu": 6,
     "indefinido": 0,
-    "taxa_reversao_pct": 37.5,
-    "mfe_mediano": 0.2,
-    "mae_mediano": 0.64,
-    "exp_padrao_r": 0.12,
+    "taxa_reversao_pct": 33.3,
+    "mfe_mediano": 0.16,
+    "mae_mediano": 0.59,
+    "exp_padrao_r": 0.0,
     "melhor": {
      "stop": 0.1,
      "alvo": 0.75,
-     "wr_pct": 12.5,
-     "exp_sigma": 0.071,
-     "exp_r": 0.71
+     "wr_pct": 11.1,
+     "exp_sigma": 0.052,
+     "exp_r": 0.52
     }
    },
    "10:30–12:00": {
@@ -734,59 +734,59 @@
     }
    },
    "12:00–14:00": {
-    "niveis": 1,
-    "toques": 1,
-    "reverteu": 0,
+    "niveis": 2,
+    "toques": 2,
+    "reverteu": 1,
     "rompeu": 1,
     "indefinido": 0,
-    "taxa_reversao_pct": 0.0,
-    "mfe_mediano": 0.06,
-    "mae_mediano": 0.24,
-    "exp_padrao_r": -1.0,
+    "taxa_reversao_pct": 50.0,
+    "mfe_mediano": 0.36,
+    "mae_mediano": 0.12,
+    "exp_padrao_r": 0.5,
     "melhor": {
-     "stop": 0.3,
-     "alvo": 0.15,
+     "stop": 0.1,
+     "alvo": 0.75,
      "wr_pct": 0.0,
-     "exp_sigma": 0.017,
-     "exp_r": 0.06
+     "exp_sigma": 0.251,
+     "exp_r": 2.51
     }
    }
   },
   "Range do dia no toque": {
    "0,5–1σ": {
-    "niveis": 7,
-    "toques": 7,
-    "reverteu": 3,
+    "niveis": 8,
+    "toques": 8,
+    "reverteu": 4,
     "rompeu": 4,
     "indefinido": 0,
-    "taxa_reversao_pct": 42.9,
-    "mfe_mediano": 0.25,
-    "mae_mediano": 0.31,
-    "exp_padrao_r": 0.29,
+    "taxa_reversao_pct": 50.0,
+    "mfe_mediano": 0.36,
+    "mae_mediano": 0.27,
+    "exp_padrao_r": 0.5,
     "melhor": {
      "stop": 0.1,
      "alvo": 0.75,
-     "wr_pct": 14.3,
-     "exp_sigma": 0.096,
-     "exp_r": 0.96
+     "wr_pct": 12.5,
+     "exp_sigma": 0.159,
+     "exp_r": 1.59
     }
    },
    "<0,5σ": {
-    "niveis": 3,
-    "toques": 3,
+    "niveis": 4,
+    "toques": 4,
     "reverteu": 0,
-    "rompeu": 3,
+    "rompeu": 4,
     "indefinido": 0,
     "taxa_reversao_pct": 0.0,
-    "mfe_mediano": 0.07,
-    "mae_mediano": 1.14,
+    "mfe_mediano": 0.11,
+    "mae_mediano": 0.86,
     "exp_padrao_r": -1.0,
     "melhor": {
      "stop": 0.3,
      "alvo": 0.15,
-     "wr_pct": 33.3,
-     "exp_sigma": -0.15,
-     "exp_r": -0.5
+     "wr_pct": 50.0,
+     "exp_sigma": -0.075,
+     "exp_r": -0.25
     }
    }
   },
@@ -828,79 +828,79 @@
     }
    },
    "gap >0,75σ": {
-    "niveis": 6,
-    "toques": 2,
-    "reverteu": 0,
-    "rompeu": 2,
+    "niveis": 12,
+    "toques": 4,
+    "reverteu": 1,
+    "rompeu": 3,
     "indefinido": 0,
-    "taxa_reversao_pct": 0.0,
-    "mfe_mediano": 0.04,
-    "mae_mediano": 1.1,
-    "exp_padrao_r": -1.0,
+    "taxa_reversao_pct": 25.0,
+    "mfe_mediano": 0.13,
+    "mae_mediano": 0.68,
+    "exp_padrao_r": -0.25,
     "melhor": {
      "stop": 0.1,
-     "alvo": 0.15,
+     "alvo": 0.75,
      "wr_pct": 0.0,
-     "exp_sigma": -0.1,
-     "exp_r": -1.0
+     "exp_sigma": 0.075,
+     "exp_r": 0.75
     }
    }
   },
   "Toque exato vs próximo": {
    "Exato": {
-    "niveis": 6,
-    "toques": 6,
+    "niveis": 7,
+    "toques": 7,
     "reverteu": 1,
-    "rompeu": 5,
+    "rompeu": 6,
     "indefinido": 0,
-    "taxa_reversao_pct": 16.7,
+    "taxa_reversao_pct": 14.3,
     "mfe_mediano": 0.07,
-    "mae_mediano": 0.62,
-    "exp_padrao_r": -0.5,
+    "mae_mediano": 0.59,
+    "exp_padrao_r": -0.57,
     "melhor": {
-     "stop": 0.1,
-     "alvo": 0.5,
-     "wr_pct": 0.0,
-     "exp_sigma": -0.014,
-     "exp_r": -0.14
+     "stop": 0.3,
+     "alvo": 0.15,
+     "wr_pct": 42.9,
+     "exp_sigma": -0.062,
+     "exp_r": -0.21
     }
    },
    "Só próximo": {
-    "niveis": 4,
-    "toques": 4,
-    "reverteu": 2,
+    "niveis": 5,
+    "toques": 5,
+    "reverteu": 3,
     "rompeu": 2,
     "indefinido": 0,
-    "taxa_reversao_pct": 50.0,
-    "mfe_mediano": 0.36,
-    "mae_mediano": 0.5,
-    "exp_padrao_r": 0.5,
+    "taxa_reversao_pct": 60.0,
+    "mfe_mediano": 0.47,
+    "mae_mediano": 0.31,
+    "exp_padrao_r": 0.8,
     "melhor": {
      "stop": 0.1,
      "alvo": 0.75,
-     "wr_pct": 25.0,
-     "exp_sigma": 0.113,
-     "exp_r": 1.12
+     "wr_pct": 20.0,
+     "exp_sigma": 0.21,
+     "exp_r": 2.1
     }
    }
   },
   "Eventos": {
    "Dia normal": {
-    "niveis": 37,
-    "toques": 10,
-    "reverteu": 3,
-    "rompeu": 7,
+    "niveis": 43,
+    "toques": 12,
+    "reverteu": 4,
+    "rompeu": 8,
     "indefinido": 0,
-    "taxa_reversao_pct": 30.0,
-    "mfe_mediano": 0.12,
-    "mae_mediano": 0.62,
-    "exp_padrao_r": -0.1,
+    "taxa_reversao_pct": 33.3,
+    "mfe_mediano": 0.16,
+    "mae_mediano": 0.55,
+    "exp_padrao_r": 0.0,
     "melhor": {
      "stop": 0.1,
      "alvo": 0.75,
-     "wr_pct": 10.0,
-     "exp_sigma": 0.037,
-     "exp_r": 0.37
+     "wr_pct": 8.3,
+     "exp_sigma": 0.073,
+     "exp_r": 0.73
     }
    }
   }
