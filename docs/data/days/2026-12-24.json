@@ -505,5 +505,119 @@
    "lado": null
   }
  ],
- "resultado": null
+ "resultado": {
+  "parcial": false,
+  "excluir": false,
+  "contrato": "NQH27.CME",
+  "atualizado_em": "2026-12-24T17:09-05:00",
+  "abertura_rth": 28207.5,
+  "hod": 28389.5,
+  "lod": 28185.25,
+  "fecho_rth": 28277.0,
+  "hora_hod": "11:10",
+  "hora_lod": "09:30",
+  "range_pts": 204.2,
+  "range_em_sigma": 0.55,
+  "gap_sigma": 0.17,
+  "bucket_gap": "gap <0,25σ",
+  "dia_evento": false,
+  "toque_proximo_pts": 18.7,
+  "alvo_pts": 112.0,
+  "stop_pts": 56.0,
+  "contencao": {
+   "1": {
+    "range_dentro": true,
+    "fecho_dentro": true
+   },
+   "1.5": {
+    "range_dentro": true,
+    "fecho_dentro": true
+   }
+  },
+  "niveis": [
+   {
+    "id": "up_1.0",
+    "nome": "+1σ",
+    "preco": 28517.0,
+    "tipo": "banda",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "dn_1.0",
+    "nome": "-1σ",
+    "preco": 27770.0,
+    "tipo": "banda",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "up_1.5",
+    "nome": "+1,5σ",
+    "preco": 28703.8,
+    "tipo": "banda",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "dn_1.5",
+    "nome": "-1,5σ",
+    "preco": 27583.2,
+    "tipo": "banda",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "call_wall",
+    "nome": "Call wall",
+    "preco": 28257.4,
+    "tipo": "wall",
+    "lado": "cima",
+    "toque": "09:30",
+    "resultado": "rompeu",
+    "toques_distintos": 1,
+    "exato": true,
+    "mfe": 0.11,
+    "mae": 0.354,
+    "mfe_antes_stop": {
+     "0.1": 0.0,
+     "0.15": 0.011,
+     "0.2": 0.011,
+     "0.3": 0.011
+    },
+    "stop_atingido": {
+     "0.1": true,
+     "0.15": true,
+     "0.2": true,
+     "0.3": true
+    },
+    "fecho_fav": -0.052,
+    "range_no_toque_sigma": 0.31,
+    "bucket_hora": "09:30–10:30",
+    "bucket_range": "<0,5σ"
+   },
+   {
+    "id": "put_wall",
+    "nome": "Put wall",
+    "preco": 28049.6,
+    "tipo": "wall",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "flip",
+    "nome": "Gamma flip",
+    "preco": 27699.3,
+    "tipo": "flip",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   }
+  ]
+ }
 }
