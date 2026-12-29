@@ -1,19 +1,19 @@
 {
- "dias": 10,
+ "dias": 11,
  "dias_excluidos": [],
  "contencao": {
   "1": {
-   "range_dentro_pct": 70.0,
-   "fecho_dentro_pct": 90.0
+   "range_dentro_pct": 72.7,
+   "fecho_dentro_pct": 90.9
   },
   "1.5": {
-   "range_dentro_pct": 80.0,
-   "fecho_dentro_pct": 90.0
+   "range_dentro_pct": 81.8,
+   "fecho_dentro_pct": 90.9
   }
  },
  "por_tipo": {
   "Bandas ±1σ": {
-   "niveis": 20,
+   "niveis": 22,
    "toques": 4,
    "reverteu": 1,
    "rompeu": 3,
@@ -173,7 +173,7 @@
    }
   },
   "Bandas ±1,5σ": {
-   "niveis": 20,
+   "niveis": 22,
    "toques": 2,
    "reverteu": 1,
    "rompeu": 1,
@@ -333,7 +333,7 @@
    }
   },
   "Call/put walls": {
-   "niveis": 20,
+   "niveis": 22,
    "toques": 10,
    "reverteu": 4,
    "rompeu": 6,
@@ -493,7 +493,7 @@
    }
   },
   "Gamma flip": {
-   "niveis": 10,
+   "niveis": 11,
    "toques": 4,
    "reverteu": 4,
    "rompeu": 0,
@@ -678,7 +678,7 @@
     }
    },
    "Gamma positivo": {
-    "niveis": 36,
+    "niveis": 42,
     "toques": 10,
     "reverteu": 4,
     "rompeu": 6,
@@ -792,7 +792,7 @@
   },
   "Gap na abertura": {
    "gap 0,25–0,75σ": {
-    "niveis": 25,
+    "niveis": 31,
     "toques": 5,
     "reverteu": 3,
     "rompeu": 2,
@@ -886,7 +886,7 @@
   },
   "Eventos": {
    "Dia normal": {
-    "niveis": 61,
+    "niveis": 67,
     "toques": 16,
     "reverteu": 6,
     "rompeu": 10,

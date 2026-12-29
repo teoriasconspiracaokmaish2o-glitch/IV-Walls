@@ -505,5 +505,99 @@
    "lado": null
   }
  ],
- "resultado": null
+ "resultado": {
+  "parcial": false,
+  "excluir": false,
+  "contrato": "NQH27.CME",
+  "atualizado_em": "2026-12-29T17:09-05:00",
+  "abertura_rth": 28092.0,
+  "hod": 28212.0,
+  "lod": 27962.75,
+  "fecho_rth": 28020.25,
+  "hora_hod": "09:40",
+  "hora_lod": "14:25",
+  "range_pts": 249.2,
+  "range_em_sigma": 0.67,
+  "gap_sigma": -0.25,
+  "bucket_gap": "gap 0,25–0,75σ",
+  "dia_evento": false,
+  "toque_proximo_pts": 18.7,
+  "alvo_pts": 112.0,
+  "stop_pts": 56.0,
+  "contencao": {
+   "1": {
+    "range_dentro": true,
+    "fecho_dentro": true
+   },
+   "1.5": {
+    "range_dentro": true,
+    "fecho_dentro": true
+   }
+  },
+  "niveis": [
+   {
+    "id": "up_1.0",
+    "nome": "+1σ",
+    "preco": 28559.7,
+    "tipo": "banda",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "dn_1.0",
+    "nome": "-1σ",
+    "preco": 27813.3,
+    "tipo": "banda",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "up_1.5",
+    "nome": "+1,5σ",
+    "preco": 28746.3,
+    "tipo": "banda",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "dn_1.5",
+    "nome": "-1,5σ",
+    "preco": 27626.7,
+    "tipo": "banda",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "call_wall",
+    "nome": "Call wall",
+    "preco": 28241.7,
+    "tipo": "wall",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "put_wall",
+    "nome": "Put wall",
+    "preco": 28241.7,
+    "tipo": "wall",
+    "lado": "cima",
+    "toque": null,
+    "resultado": "sem toque"
+   },
+   {
+    "id": "flip",
+    "nome": "Gamma flip",
+    "preco": 27939.4,
+    "tipo": "flip",
+    "lado": "baixo",
+    "toque": null,
+    "resultado": "sem toque"
+   }
+  ]
+ }
 }
